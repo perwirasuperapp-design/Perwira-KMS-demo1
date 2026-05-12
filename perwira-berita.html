@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berita / Perwira Connect CMS – Agent Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN ARTICLE -->
+  <main class="container">
+    <article class="kb-article" data-article-id="perwira-berita" data-category="Berita / CMS" data-version="1.0" data-last-updated="7 May 2026">
+      <p class="kb-breadcrumb">
+  <a href="KMS.html#berita">Berita</a> / Perwira Connect CMS
+</p>
+
+      <h1 class="kb-title">Berita / Perwira Connect CMS – overview for agents</h1>
+
+      <div class="kb-meta">
+        <span>Audience: Call Center & Support Agents</span>
+        <span>Category: Berita / CMS</span>
+      </div>
+
+      <div class="article-governance" aria-label="Article governance metadata">        <span><strong>Version:</strong> 1.0</span>
+        <span><strong>Last updated:</strong> 7 May 2026</span>
+      </div>
+
+
+      <!-- SUMMARY -->
+      <section class="kb-section">
+        <h2>Summary</h2>
+        <p>
+          This article gives a simple overview of Perwira Connect CMS (Berita): what it
+          is, who uses it, and the main modules (Dashboard, Message from the Minister,
+          Messages, Focused News, User Management, My Profile). Use it when callers ask
+          about “news in the app”, CMS roles, or content publishing responsibilities.
+        </p>
+      </section>
+
+      <!-- WHEN TO USE -->
+      <section class="kb-section">
+        <h2>When to use this article</h2>
+        <ul>
+          <li>User asks how official news and messages get into the PERWIRA app.</li>
+          <li>User asks who can post “Message from the Minister” or department news.</li>
+          <li>User asks about CMS login roles (Super Admin, UKS Admin, Creators, etc.).</li>
+          <li>Internal support staff need a quick summary of how the Berita CMS works.</li>
+        </ul>
+      </section>
+
+      <!-- 1. WHAT IS PERWIRA CONNECT CMS -->
+      <section class="kb-section">
+        <h2>1. What is Perwira Connect CMS?</h2>
+        <ul>
+          <li>A web‑based <strong>content management system</strong> used by admins and
+              content creators to manage official news and announcements in the PERWIRA app.</li>
+          <li>Provides modules for: Dashboard, Message from the Minister, department
+              Messages, Focused News, User Management, and My Profile.</li>
+          <li>Access is role‑based (Super Admin, UKS Admin, other Admins/Creators) – end
+              users never log into the CMS; they only see content in the PERWIRA app.</li>
+        </ul>
+      </section>
+
+      <!-- 2. KEY ROLES (HIGH LEVEL) -->
+      <section class="kb-section">
+        <h2>2. Key CMS roles (high level)</h2>
+        <p style="font-size: 0.9rem; color: #4b5563;">
+          Exact permissions are defined in the role matrix, but in simple terms:
+        </p>
+        <ul>
+          <li><strong>Super Admin:</strong> full access – dashboard, all content areas,
+              User Management, Approved Users.</li>
+          <li><strong>UKS Admin:</strong> dashboard + messaging + Focused News; no user management.</li>
+          <li><strong>Department Admins (PAT, Deputy Minister, Secretary General, PTD, PTL, PTU, Veteran):</strong>
+              dashboard + messages + Focused News for their department.</li>
+          <li><strong>Creators:</strong> can create/edit content for their assigned
+              department (Messages, Focused News), but cannot manage roles or approve users.</li>
+        </ul>
+      </section>
+
+      <!-- 3. MESSAGE FROM THE MINISTER -->
+      <section class="kb-section">
+        <h2>3. Message from the Minister (top‑level announcements)</h2>
+        <ul>
+          <li>Used for <strong>high‑priority messages</strong> from the Minister’s office
+              shown prominently in the app.</li>
+          <li>Only certain roles (Super Admin, UKS Admin, UKS Creator) can create/edit
+              assets in this section.</li>
+          <li>Assets can be articles or videos with:
+            <ul>
+              <li>Title, speaker name, publication date range</li>
+              <li>Category (News / Announcement), priority (High/Default/Low)</li>
+              <li>Summary, rich‑text content, media + thumbnail</li>
+            </ul>
+          </li>
+          <li>Content can be <strong>draft</strong>, <strong>published</strong>,
+              <strong>archived</strong>, or <strong>deleted</strong> via the CMS.</li>
+        </ul>
+      </section>
+
+      <!-- 4. MESSAGES (DEPARTMENT NEWS) -->
+      <section class="kb-section">
+        <h2>4. Messages – department news & announcements</h2>
+        <ul>
+          <li>Each department (e.g. MAF, Deputy Minister, Secretary General, Army, Navy,
+              Air Force, Veterans) has its own Messages area.</li>
+          <li>Admins/Creators for a department can upload content visible only for that
+              department’s channel in the app.</li>
+          <li>Each asset has audience selection: Armed Personnel, Families, Veterans,
+              MINDEF Civilians – this controls who sees what in the app.</li>
+          <li>Supports filters (priority, status, date) and actions (view, edit, archive, delete).</li>
+        </ul>
+      </section>
+
+      <!-- 5. FOCUSED NEWS -->
+      <section class="kb-section">
+        <h2>5. Focused News – curated highlights</h2>
+        <ul>
+          <li>Used to highlight <strong>key stories</strong> across departments in a
+              central Focused News section in the app.</li>
+          <li>Admins/Creators can:
+            <ul>
+              <li>Search, filter and sort articles</li>
+              <li>Add new articles (title, category, priority, summary, content, media,
+                  thumbnail, publication start/end dates)</li>
+              <li>Publish, archive or delete articles</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6. USER MANAGEMENT (SUPER ADMIN ONLY) -->
+      <section class="kb-section">
+        <h2>6. User Management (Super Admins)</h2>
+        <ul>
+          <li>Allows Super Admins to view and process PERWIRA app onboarding
+              applications inside the CMS (not end‑user accounts in the wallet).</li>
+          <li>Shows list of applicants with MYKAD, name, phone, category, registration date,
+              and status (Pending, Accepted, Rejected, Resubmission).</li>
+          <li>Actions on a user application:
+            <ul>
+              <li><strong>Approve</strong> – move to Approved Users list</li>
+              <li><strong>Reject</strong> – with reason (ID, biometrics, branch, type)</li>
+              <li><strong>Mark for resubmission</strong> – ask user to correct information and resubmit</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. WHAT AGENTS SHOULD SAY -->
+      <section class="kb-section">
+        <h2>7. What agents should say (when asked about Berita/CMS)</h2>
+
+        <h3>“Who posts the news in the app?”</h3>
+        <blockquote>
+          “The news and announcements you see in the PERWIRA app are posted through
+          our internal Perwira Connect CMS. Different departments and the Minister’s
+          office have their own admin and creator accounts to publish updates.”
+        </blockquote>
+
+        <h3>“Can I get access to the CMS?” (from normal user)</h3>
+        <blockquote>
+          “The CMS is only for internal admins and content owners. As an end user, you
+          can view the news in the PERWIRA app but you won’t log into the CMS itself.”
+        </blockquote>
+      </section>
+
+      <!-- 8. SYSTEM ACTIONS (FOR INTERNAL SUPPORT) -->
+      <section class="kb-section">
+        <h2>8. System actions (for internal support teams)</h2>
+        <ul>
+          <li>Check which role a CMS user has if they report missing menus or access.</li>
+          <li>Verify whether an article is Draft, Published, Archived or Deleted when
+              someone says “I can’t see my news in the app”.</li>
+          <li>Confirm publication dates and priority settings for Focused News if an
+              item does not appear as expected.</li>
+        </ul>
+      </section>
+
+      <!-- POLICY REFERENCES -->
+      <section class="kb-section kb-policy">
+        <h2>Policy references</h2>
+        <ul>
+          <li>“BERITA CMS GUIDE (En)” / “Perwira Connect CMS User Guide” – sections on
+              Login, Dashboard, Message from the Minister, Messages, Focused News,
+              User Management and My Profile.</li>
+        </ul>
+        <p class="kb-note">
+          This page is a simplified internal summary for call/support agents. For
+          detailed CMS operations, always refer to the latest official CMS guide.
+        </p>
+      </section>
+       <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+        ← <a href="KMS.html">Back to KMS Home</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© PERWIRA SuperApp – Internal Call Center Knowledge Base</p>
+    </div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

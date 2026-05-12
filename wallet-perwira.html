@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERWIRA Wallet & Payments – KMS</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- HEADER (same style as KMS.html) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN ARTICLE -->
+  <main class="container">
+    <article class="kb-article" data-article-id="wallet-perwira" data-category="Wallet & Payments" data-version="1.2" data-last-updated="7 May 2026">
+      <p class="kb-breadcrumb">
+  <a href="KMS.html#wallet">PERWIRA Wallet & Payments</a> / PERWIRA Wallet
+</p>
+
+      <h1 class="kb-title">PERWIRA Wallet – usage, reloads, and limits</h1>
+
+      <div class="kb-meta">
+        <span>Audience: Call Center Agents</span>
+        <span>Category: Wallet & Payments</span>
+      </div>
+
+      <div class="article-governance" aria-label="Article governance metadata">        <span><strong>Version:</strong> 1.2</span>
+        <span><strong>Last updated:</strong> 7 May 2026</span>
+      </div>
+
+
+      <!-- SUMMARY -->
+      <section class="kb-section">
+        <h2>Summary</h2>
+        <p>
+          This article explains what PERWIRA Wallet is, what users can do with it,
+          how reloading works, and the key balance limits and fees that agents
+          should know during a call.
+        </p>
+      </section>
+
+      <!-- WHEN TO USE -->
+      <section class="kb-section">
+        <h2>When to use this article</h2>
+        <ul>
+          <li>User asks if PERWIRA Wallet is a bank account or earns interest.</li>
+          <li>User wants to know how to reload and what the minimum reload is.</li>
+          <li>User asks about wallet / virtual card maximum balance or fees.</li>
+          <li>User asks where PERWIRA Wallet can be used (PERNAMA, QarQal, etc.).</li>
+        </ul>
+      </section>
+
+      <!-- PRE-CHECKS -->
+      <section class="kb-section">
+        <h2>Pre‑checks & verification</h2>
+        <ol>
+          <li>Confirm the user has a **PERWIRA App** account and has completed e‑KYC.</li>
+          <li>Check that PERWIRA Wallet is **activated** (not suspended/closed).</li>
+          <li>If the question is about a reload/transfer, open the latest wallet
+              transactions in the internal system.</li>
+        </ol>
+      </section>
+
+      <!-- WALLET BASICS -->
+      <section class="kb-section">
+        <h2>1. PERWIRA Wallet basics</h2>
+        <ul>
+          <li>PERWIRA Wallet is an <strong>e‑money wallet</strong>, <em>not</em> a bank account.</li>
+          <li>It is **non‑interest bearing** – no interest/returns on the balance.</li>
+          <li>Funds are safeguarded in a **trust account** with a licensed financial institution
+              and are segregated from operational funds.</li>
+          <li>Designed for **transactions within the PERWIRA ecosystem**, not long‑term savings.</li>
+        </ul>
+      </section>
+
+      <!-- WHAT USERS CAN DO -->
+      <section class="kb-section">
+        <h2>2. What users can do with PERWIRA Wallet</h2>
+        <ul>
+          <li>Pay at <strong>Kedai PERNAMA</strong> (online and physical, where supported).</li>
+          <li>Use for <strong>QarQal services</strong> (insurance/assistance related payments).</li>
+          <li>Send and receive money between PERWIRA Wallet users.</li>
+          <li>Make other in‑app payments (bill pay, reloads) as channels are rolled out.</li>
+        </ul>
+      </section>
+
+      <!-- RELOADS & LIMITS -->
+      <section class="kb-section">
+        <h2>3. Reloads and balance limits</h2>
+
+        <h3>Reload methods</h3>
+        <ul>
+          <li><strong>FPX / online banking</strong> (via MPay Balance Account)</li>
+          <li><strong>Linked CASA bank account</strong> (where enabled)</li>
+          <li>Other approved top‑up channels listed in the app (e.g. ATM/CDM, agents)</li>
+        </ul>
+
+        <h3>Minimum reload</h3>
+        <ul>
+          <li>Minimum reload amount: <strong>RM10</strong> per top‑up.</li>
+        </ul>
+
+        <h3>Maximum balances</h3>
+        <ul>
+          <li>PERWIRA Wallet (main e‑wallet): <strong>RM25,000</strong> maximum balance at any time.</li>
+          <li>PERWIRA Virtual Prepaid Card: <strong>RM10,000</strong> maximum balance at any time.</li>
+          <li>If the user hits these limits, they must spend or transfer funds
+              before reloading again.</li>
+        </ul>
+      </section>
+
+      <!-- FEES (SUMMARY) -->
+      <section class="kb-section">
+        <h2>4. Key fees (high‑level)</h2>
+        <p style="font-size: 0.9rem; color: #4b5563;">
+          Use this table during calls as a quick reference. For full details, always
+          refer to the latest fee schedule in the official documents.
+        </p>
+        <ul>
+          <li><strong>Wallet joining fee:</strong> Free</li>
+          <li><strong>Wallet annual maintenance:</strong> RM6.00 / year</li>
+          <li><strong>Transfer to bank account:</strong> RM0.50 per transaction</li>
+          <li><strong>Wallet → wallet / card internal transfer:</strong> Free</li>
+          <li><strong>Statement request (monthly):</strong> RM5.00</li>
+          <li><strong>Wallet dormant fee after 7 years:</strong> RM10.00</li>
+        </ul>
+        <p style="font-size: 0.9rem; color: #4b5563;">
+          For prepaid card:
+        </p>
+        <ul>
+          <li><strong>Card activation:</strong> Free (PERWIRA initiative)</li>
+          <li><strong>Card annual fee:</strong> RM6.00</li>
+          <li><strong>ATM withdrawal (local):</strong> RM2.00 per transaction</li>
+          <li><strong>ATM withdrawal (overseas):</strong> RM10.00 per transaction</li>
+          <li><strong>Card replacement:</strong> RM10.00</li>
+          <li><strong>Overseas FX fee:</strong> 1% of transaction (or minimum RM0.50 for
+              small overseas Mastercard transactions in RM or equivalent).</li>
+        </ul>
+      </section>
+
+      <!-- WHAT TO SAY -->
+      <section class="kb-section">
+        <h2>5. What to say to the customer</h2>
+
+        <h3>Explaining what the wallet is</h3>
+        <blockquote>
+          “PERWIRA Wallet is a secure e‑money wallet inside the PERWIRA Super App.
+          It’s not a bank account and it doesn’t earn interest – it’s mainly for
+          payments and transfers within the PERWIRA ecosystem.”
+        </blockquote>
+
+        <h3>Explaining reloads and limits</h3>
+        <blockquote>
+          “You can reload your PERWIRA Wallet using online banking and other channels.
+          The minimum reload is RM10. You can keep up to RM25,000 in the wallet and
+          up to RM10,000 on the virtual prepaid card at any one time.”
+        </blockquote>
+
+        <h3>Explaining fees</h3>
+        <blockquote>
+          “Most basic functions like wallet registration and internal transfers are free.
+          There’s a small annual maintenance fee and some charges for bank transfers and
+          ATM withdrawals. I can share the exact amounts with you if needed.”
+        </blockquote>
+      </section>
+
+      <!-- SYSTEM ACTIONS -->
+      <section class="kb-section">
+        <h2>6. System actions & documentation</h2>
+        <ul>
+          <li>Check the user’s wallet status and recent reloads / transfers.</li>
+          <li>Verify if any error message or failure is logged for a reload attempt.</li>
+          <li>Record the explanation you gave about limits or fees in the call notes
+              (especially if this is part of a complaint).</li>
+        </ul>
+      </section>
+
+      <!-- POLICY REFERENCES -->
+      <section class="kb-section kb-policy">
+        <h2>Policy references</h2>
+        <ul>
+          <li>“PERWIRA Wallet & Virtual Prepaid Card – FAQ” – Sections 1 (General
+              information), 4 (Reload & balance), 7 (Fees & charges), 8 (Security).</li>
+        </ul>
+        <p class="kb-note">
+          This article is an internal summary. In case of any conflict, the latest
+          PERWIRA Wallet Terms & Conditions and fee schedule from the issuer take
+          priority over this page.
+        </p>
+      </section>
+       <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+        ← <a href="KMS.html">Back to KMS Home</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© PERWIRA SuperApp – Internal Call Center Knowledge Base</p>
+    </div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

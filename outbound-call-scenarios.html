@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERWIRA Outbound Call Scenarios & Mitigations</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <article class="kb-article" data-article-id="outbound-call-scenarios" data-category="Outbound Project" data-version="1.0" data-last-updated="7 May 2026">
+      <p class="kb-breadcrumb"><a href="KMS.html#scenarios">Outbound Scenarios</a> / Mitigations</p>
+      <h1 class="kb-title">PERWIRA Outbound Call Scenarios & Mitigations</h1>
+      <div class="kb-meta"><span>Audience: Outbound Agents & Supervisors</span><span>Category: Outbound Project</span></div>
+
+      <div class="article-governance" aria-label="Article governance metadata">        <span><strong>Version:</strong> 1.0</span>
+        <span><strong>Last updated:</strong> 7 May 2026</span>
+      </div>
+
+      <section class="kb-section quick-answer"><h2>Quick answer</h2><ul><li>Match the user’s situation to the closest scenario.</li><li>Use the recommended response and log the correct tag.</li><li>Never ask for OTP or password.</li><li>After 3 failed attempts, send email guide if email is available and mark unreachable for the pilot window.</li></ul></section>
+      <section class="kb-section"><h2>Attempt cadence</h2><ol><li>Attempt 1: Initial call.</li><li>Attempt 2: Same day, different time window.</li><li>Attempt 3: Next day, different time window.</li><li>After 3 attempts: send email guide if available and mark unreachable.</li></ol></section>
+      <section class="kb-section"><h2>Scenario library</h2><div class="table-wrap"><table class="kms-table"><thead><tr><th>Scenario</th><th>Recommended response / next action</th><th>Tag</th></tr></thead><tbody><tr id="no-answer"><td><strong>No Answer / Voicemail</strong></td><td>If the call rings without pickup, tag NO_ANSWER and retry using the defined cadence. If voicemail is reached, do not leave a voicemail and end the call.</td><td><code>NO_ANSWER / VOICEMAIL</code></td></tr><tr id="wrong-number"><td><strong>Wrong Person / Name Mismatch</strong></td><td>Apologize and end the call politely. Do not disclose program details. Suppress future calls if the number is confirmed wrong.</td><td><code>WRONG_NUMBER</code></td></tr><tr id="busy"><td><strong>User Busy / Cannot Talk</strong></td><td>Acknowledge and offer a short callback slot. Keep it respectful and mention the walkthrough only needs around 5–8 minutes.</td><td><code>CALLBACK_REQUESTED</code></td></tr><tr id="trust"><td><strong>Suspicious / Thinks It Is a Scam</strong></td><td>Reassure the user that you are from PERWIRA Support, the call may be recorded, and you will not ask for OTP. Offer official email walkthrough and allow them to verify first.</td><td><code>TRUST_CONCERN</code></td></tr><tr id="recording"><td><strong>Refuses Call Recording</strong></td><td>Explain that recording is for QA. If they are uncomfortable, do not continue the walkthrough and send the step-by-step email guide instead.</td><td><code>RECORDING_REFUSED</code></td></tr><tr id="device"><td><strong>Same Phone / Device Constraint</strong></td><td>Ask user to turn on speaker mode. If still difficult, send email guide and schedule callback.</td><td><code>DEVICE_CONSTRAINT</code></td></tr><tr id="app-store"><td><strong>Cannot Find App / Download Fails</strong></td><td>Confirm spelling, ask user to use PERWIRA website download page, try relevant app store, check internet/storage, and send direct links by email.</td><td><code>APP_NOT_FOUND / DOWNLOAD_FAIL</code></td></tr><tr id="military-id"><td><strong>Missing Military ID</strong></td><td>Do not collect or guess. Ask them to retrieve their Military ID and offer callback.</td><td><code>MISSING_USERNAME</code></td></tr><tr id="password"><td><strong>MyKad Temporary Password Concern</strong><br>DeCart / pre-registered users only</td><td>Reassure user that MyKad is used only as the temporary password for existing DeCart/pre-registered activation. They key it in themselves and the agent will not ask them to read it aloud. They will update password immediately after first login. For new / non-DeCart users, guide registration and password creation instead.</td><td><code>PASSWORD_CONCERN</code></td></tr><tr id="login"><td><strong>Login Error / Invalid Credentials</strong></td><td>Confirm user path first: existing DeCart/pre-registered users use Military ID + temporary MyKad password; new/non-DeCart users should register and create their own password. Then check spacing, leading zeros and correct fields. If still failing, raise ticket and offer callback after fix.</td><td><code>LOGIN_FAILED</code></td></tr><tr id="otp"><td><strong>OTP / Verification Request</strong></td><td>Never ask for OTP. Tell the user to enter the OTP themselves and escalate if they remain blocked.</td><td><code>OTP_FLOW</code></td></tr><tr id="not-interested"><td><strong>Not Interested</strong></td><td>Keep it non-sales. Offer to send a guide so they can activate later. Do not pressure.</td><td><code>NOT_INTERESTED</code></td></tr><tr id="email"><td><strong>Wants Everything by Email</strong></td><td>Confirm email and send the activation guide. Offer callback after they try it.</td><td><code>EMAIL_REQUEST</code></td></tr><tr id="active"><td><strong>Already Downloaded / Activated</strong></td><td>Verify they can log in successfully. If yes, thank them and close the call.</td><td><code>ALREADY_ACTIVE</code></td></tr><tr id="complaint"><td><strong>Complaint / Angry Tone</strong></td><td>Apologize, explain non-sales purpose, offer to stop calling and suppress future calls if requested.</td><td><code>COMPLAINT</code></td></tr><tr id="pdpa"><td><strong>PDPA / Data Use Question</strong></td><td>Explain data is used for support/onboarding, call recording is for QA, and send official privacy notice.</td><td><code>PDPA_QUERY</code></td></tr></tbody></table></div></section>
+      <section class="kb-section kb-policy"><h2>Supervisor notes</h2><ul><li>Monitor repeated TRUST_CONCERN, PDPA_QUERY and COMPLAINT tags closely.</li><li>Use EMAIL_REQUEST and EMAIL_WALKTHROUGH to reduce friction for users who are busy or uncomfortable on calls.</li><li>Suppress future calls if user clearly requests no further call.</li></ul></section>
+      <p style="margin-top: 1.5rem; font-size: 0.9rem;">← <a href="KMS.html">Back to KMS Home</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© PERWIRA SuperApp – Internal Call Center Knowledge Base</p>
+    </div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERNAMA Store Learning Admin</title>
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraStoreAdminTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <link rel="stylesheet" href="pernama-personnel.css" />
+  <link rel="stylesheet" href="pernama-store-admin.css" />
+</head>
+<body class="pernama-admin-page" data-pernama-admin-protected="true">
+  <div class="pernama-page-loader" id="pernamaPageLoader" aria-label="Loading PERNAMA STORE CMS">
+    <div class="pernama-loader-card">
+      <div class="pernama-loader-ring" aria-hidden="true"></div>
+      <img src="perwira-logo-white.png" alt="PERWIRA Logo" class="pernama-loader-logo" />
+      <p class="pernama-loader-title">PERNAMA STORE CMS</p>
+      <p class="pernama-loader-subtitle">Loading admin workspace...</p>
+    </div>
+  </div>
+
+  <aside class="psa-sidebar" id="psaSidebar">
+    <a class="psa-brand" href="pernama-store-admin.html" title="PERNAMA Store Admin">
+      <img src="perwira-logo-white.png" alt="PERWIRA Logo" />
+      <span>PERNAMA Store Admin</span>
+    </a>
+
+    <button class="psa-sidebar-toggle" id="psaSidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse menu">
+      <span class="psa-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6Zm0 5h10v2H4v-2Zm0 5h16v2H4v-2Z"/></svg></span>
+      <span class="psa-nav-label">Collapse menu</span>
+    </button>
+
+    <nav class="psa-nav" aria-label="PERNAMA Store Admin navigation">
+      <button class="is-active" data-panel="dashboard" type="button" title="Dashboard">
+        <span class="psa-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13h7V4H4v9Zm0 7h7v-5H4v5Zm9 0h7v-9h-7v9Zm0-16v5h7V4h-7Z"/></svg></span>
+        <span class="psa-nav-label">Dashboard</span>
+      </button>
+      <button data-panel="materials" type="button" title="Learning Materials">
+        <span class="psa-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.8V8h4.2L14 3.8ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Zm0-8h4v2H8V8Z"/></svg></span>
+        <span class="psa-nav-label">Learning Materials</span>
+      </button>
+      <button data-panel="upload" type="button" title="Upload Draft">
+        <span class="psa-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 7 8h3v6h4V8h3l-5-5ZM5 18h14v2H5v-2Zm0-3h4v2H5v-2Zm10 0h4v2h-4v-2Z"/></svg></span>
+        <span class="psa-nav-label">Upload Draft</span>
+      </button>
+      <button data-panel="kms-suggestions" type="button" title="KMS Suggestions">
+        <span class="psa-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 4v2h12V8H6Zm0 4v2h8v-2H6Z"/></svg></span>
+        <span class="psa-nav-label">KMS Suggestions</span>
+      </button>
+      <button data-panel="backup" type="button" title="Backup / Import">
+        <span class="psa-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9h2.5A6.5 6.5 0 1 1 7.4 16H10v2H4v-6h2v2.4A8.97 8.97 0 1 0 12 3Zm-1 5h2v5h4v2h-6V8Z"/></svg></span>
+        <span class="psa-nav-label">Backup / Import</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="psa-main">
+    <header class="psa-topbar">
+      <div>
+        <p class="personnel-kicker">PERNAMA Store Learning CMS</p>
+        <h1 id="psaPageTitle">Dashboard</h1>
+      </div>
+      <div class="psa-actions">
+        <a href="pernama-store-personnel.html" class="psa-link-btn">View Learning Page</a>
+        <button class="personnel-theme-toggle" id="psaThemeToggle" type="button" aria-label="Switch theme"><span>☀</span><strong>Light</strong></button>
+        <button class="personnel-logout" id="psaLogoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="psa-panel is-active" data-panel="dashboard">
+      <div class="psa-hero">
+        <div>
+          <p class="personnel-kicker">Learning content control</p>
+          <h2>Edit, publish and upload PERNAMA Store learning materials.</h2>
+          <p>This is a lighter admin CMS dedicated to PERNAMA Store personnel learning content. Changes are saved locally until the database is introduced.</p>
+        </div>
+        <div class="psa-hero-card"><span>Storage</span><strong>Browser localStorage</strong></div>
+      </div>
+      <div class="psa-stats" id="psaStats"></div>
+      <div class="psa-grid-two">
+        <section class="psa-card"><h2>Recent Activity</h2><div id="psaActivity" class="psa-list"></div></section>
+        <section class="psa-card"><h2>Recommended Governance</h2><ul><li>Keep uploaded material as Draft until reviewed.</li><li>Use clear keywords for searchability.</li><li>Archive outdated learning materials instead of deleting.</li><li>Export backup before major changes.</li></ul></section>
+      </div>
+    </section>
+
+    <section class="psa-panel" data-panel="materials">
+      <div class="psa-editor-layout">
+        <aside class="psa-card psa-material-list">
+          <div class="psa-list-head">
+            <div><h2>Learning Materials</h2><p>Select content to edit.</p></div>
+            <button class="psa-primary" id="psaNewMaterialBtn" type="button">+ New</button>
+          </div>
+          <input class="psa-input" id="psaMaterialSearch" type="search" placeholder="Filter materials..." />
+          <select class="psa-input" id="psaStatusFilter"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option></select>
+          <div id="psaMaterialList" class="psa-material-list-items"></div>
+        </aside>
+
+        <section class="psa-card psa-editor-card">
+          <div class="psa-list-head"><div><h2>Material Editor</h2><p id="psaEditorStatus">Select material or create a new draft.</p></div></div>
+          <div class="psa-form-grid">
+            <label>Title<input class="psa-input" id="psaTitle" type="text" /></label>
+            <label>Status<select class="psa-input" id="psaStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
+            <label>Section ID<input class="psa-input" id="psaSlug" type="text" placeholder="auto-generated" /></label>
+          </div>
+          <label>Search Keywords<input class="psa-input" id="psaKeywords" type="text" placeholder="OTP, SKU, inventory, order PIN" /></label>
+          <label>Short Description<input class="psa-input" id="psaDescription" type="text" placeholder="Short summary for search result" /></label>
+          <div class="psa-toolbar">
+            <button type="button" data-format="bold">B</button>
+            <button type="button" data-format="italic">I</button>
+            <button type="button" data-insert="quick">Quick Box</button>
+            <button type="button" data-insert="table">Table</button>
+          </div>
+          <div id="psaContentEditor" class="psa-rich-editor" contenteditable="true"></div>
+          <div class="psa-editor-actions">
+            <button class="psa-primary" id="psaSaveDraftBtn" type="button">Save Draft</button>
+            <button class="psa-success" id="psaPublishBtn" type="button">Publish</button>
+            <button class="psa-secondary" id="psaPreviewBtn" type="button">Preview</button>
+            <button class="psa-secondary psa-clear-content" id="psaClearContentBtn" type="button">Clear Content</button>
+            <button class="psa-danger" id="psaArchiveBtn" type="button">Archive</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="psa-panel" data-panel="upload">
+      <section class="psa-card">
+        <h2>Upload Learning Material to Draft</h2>
+        <p>Upload FAQ, SOP, T&amp;C, guide, CSV or Excel. The CMS will extract the content, generate a pre-templated draft, then open it directly in the Material Editor for review before publishing.</p>
+        <label class="psa-upload-zone" id="psaUploadZone" for="psaFileInput">
+          <div><strong>Choose or drag file here</strong><span>TXT, MD, HTML, CSV, DOCX, PDF or Excel</span><em id="psaFileName">No file selected</em></div>
+          <span class="psa-upload-icon">⇧</span>
+        </label>
+        <input id="psaFileInput" type="file" hidden accept=".txt,.md,.html,.htm,.csv,.docx,.pdf,.xlsx,.xls" />
+        <div class="psa-form-grid">
+          <label>Draft title<input id="psaUploadTitle" class="psa-input" placeholder="Auto-generated from file name if blank" /></label>
+          <label>Material type<select id="psaUploadType" class="psa-input"><option value="guide">Learning Guide</option><option value="faq">FAQ</option><option value="sop">SOP</option><option value="table">Spreadsheet / Table</option><option value="policy">Policy / T&amp;C</option></select></label>
+        </div>
+        <button class="psa-primary" id="psaGenerateDraftBtn" type="button">Generate Draft</button>
+        <div class="psa-output" id="psaUploadStatus">No upload yet.</div>
+      </section>
+    </section>
+
+    <section class="psa-panel" data-panel="kms-suggestions">
+      <section class="psa-card">
+        <div class="psa-list-head">
+          <div>
+            <h2>Suggested KMS Articles</h2>
+            <p>Review PERNAMA Store-related articles created in KMS Admin. Import only the items suitable for store personnel learning.</p>
+          </div>
+        </div>
+        <div class="psa-governance-note">
+          <strong>Governance rule:</strong> KMS articles do not publish automatically to Store Personnel. Store Admin must review and import them as a draft first.
+        </div>
+        <div id="psaKmsSuggestionList" class="psa-suggestion-list"></div>
+      </section>
+    </section>
+
+    <section class="psa-panel" data-panel="backup">
+      <section class="psa-card">
+        <h2>Backup / Import</h2>
+        <p>Export or import PERNAMA Store learning CMS local data.</p>
+        <div class="psa-editor-actions">
+          <button class="psa-secondary" id="psaExportBtn" type="button">Export Data</button>
+          <label class="psa-secondary psa-import-label" for="psaImportInput">Import Data</label>
+          <input id="psaImportInput" type="file" accept="application/json" hidden />
+          <button class="psa-danger" id="psaClearBtn" type="button">Clear Local Data</button>
+        </div>
+        <div class="psa-output" id="psaBackupStatus">No action yet.</div>
+      </section>
+    </section>
+  </main>
+
+  <div class="psa-modal" id="psaModal" hidden>
+    <div class="psa-modal-card"><h2>Preview</h2><div id="psaPreviewContent"></div><button class="psa-secondary" id="psaClosePreview" type="button">Close</button></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="articles-data.js"></script>
+  <script src="article-content.js"></script>
+  <script src="pernama-personnel.js"></script>
+  <script src="pernama-store-admin.js"></script>
+</body>
+</html>

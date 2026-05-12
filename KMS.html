@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERWIRA KMS – Agent Enablement System</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body class="landing-page">
+  <div class="page-loader" id="pageLoader" aria-label="Loading PERWIRA KMS">
+    <div class="loader-card">
+      <div class="loader-ring" aria-hidden="true"></div>
+      <p class="loader-title">PERWIRA KMS</p>
+      <p class="loader-subtitle">Preparing knowledge base...</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="container home-page">
+    <section class="home-hero enterprise-hero">
+      <div class="hero-badge-row">
+        <p class="eyebrow">PERWIRA Agent Enablement System</p>
+        <span class="status-pill">Live Chat · Email · Outbound Ready</span>
+      </div>
+      <h1>Support, onboard and guide users with one trusted source.</h1>
+      <p class="hero-copy">
+        Search by user issue, feature, call tag or scenario. Use this KMS for live chat, email support and the upcoming outbound activation project.
+      </p>
+
+      <form class="search-box hero-search" onsubmit="return false;">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search: app not found, scam, OTP, PDPA, towing, refund, wallet, lucky draw"
+        />
+        <button type="submit" class="search-button">Search</button>
+      </form>
+      <div class="search-results"></div>
+    </section>
+
+    <section class="home-section">
+      <div class="section-heading">
+        <h2>Priority Agent Workflows</h2>
+        <p>Start here for daily support and outbound operations.</p>
+      </div>
+      <div class="category-grid priority-grid">
+        <a class="category-card featured-card" href="getting-started.html" id="getting-started">
+          <span class="card-label">Start Here</span>
+          <h3>Getting Started</h3>
+          <p>What PERWIRA is, download options, first login and activation flow.</p>
+        </a>
+        <a class="category-card featured-card" href="common-issues.html" id="common-issues">
+          <span class="card-label">Fast Resolution</span>
+          <h3>Common Issues</h3>
+          <p>App not found, login failed, OTP, MyKad concern, complaint and email-only handling.</p>
+        </a>
+        <a class="category-card featured-card" href="outbound-call-script.html" id="outbound">
+          <span class="card-label">Outbound Project</span>
+          <h3>Activation Call Script</h3>
+          <p>Full call flow from greeting and recording disclosure to download, login and closing.</p>
+        </a>
+        <a class="category-card featured-card" href="outbound-call-scenarios.html" id="scenarios">
+          <span class="card-label">Mitigation Library</span>
+          <h3>Outbound Scenarios</h3>
+          <p>Objections, device limitations, trust concerns, PDPA questions, call tags and next actions.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section split-layout">
+      <div class="compact-section">
+        <div class="section-heading compact-heading">
+          <h2>Ecosystem Knowledge</h2>
+          <p>Feature-level explanations for users.</p>
+        </div>
+        <div class="link-list">
+          <a href="feature-overview.html"><strong>Features & Benefits</strong><span>Berita, Wallet, Mall, PERNAMA Shop, Bonus, Akademi and KASIH.</span></a>
+          <a href="perwira-app.html"><strong>PERWIRA App</strong><span>Sign-up, login, OTP, password reset and profile support.</span></a>
+          <a href="perwira-berita.html"><strong>Berita / CMS</strong><span>Official news, department messages and CMS roles.</span></a>
+          <a href="campaigns-promotions.html"><strong>Campaigns & Promotions</strong><span>Lucky draw guidance and future campaign handling.</span></a>
+        </div>
+      </div>
+
+      <div class="compact-section">
+        <div class="section-heading compact-heading">
+          <h2>Service Modules</h2>
+          <p>Transactional and partner service support.</p>
+        </div>
+        <div class="link-list">
+          <a href="wallet-perwira.html"><strong>PERWIRA Wallet</strong><span>Reloads, balance limits, fees, security and disputes.</span></a>
+          <a href="pernama-store.html"><strong>PERNAMA Store</strong><span>Orders, merchant checks, delivery, return and refund handling.</span></a>
+          <a href="qarqal-assist.html"><strong>QarQal Assist</strong><span>Basic vs Premium coverage, towing, exclusions and refund rules.</span></a>
+          <a href="privacy-pdpa.html"><strong>Privacy / PDPA</strong><span>Data usage, call recording, OTP safety and escalation.</span></a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="home-section compact-section kms-scenario-panel" id="published-scenarios">
+      <div class="section-heading">
+        <h2>Published Scenarios</h2>
+        <p>Agent-ready scenario responses created in Scenario Builder.</p>
+      </div>
+      <div id="kmsScenarioList" class="scenario-card-grid">
+        <p class="search-note">No published scenarios yet. Add scenarios from Admin CMS &gt; Scenario Builder.</p>
+      </div>
+    </section>
+
+    <section class="home-section compact-section">
+      <div class="section-heading">
+        <h2>Quick Entry Points</h2>
+        <p>Use these when the user states the issue directly.</p>
+      </div>
+      <div class="quick-links">
+        <a href="common-issues.html#app-not-found">App not found</a>
+        <a href="common-issues.html#login-failed">Login failed</a>
+        <a href="common-issues.html#otp">OTP / never share OTP</a>
+        <a href="common-issues.html#trust-concern">Is this a scam?</a>
+        <a href="activation-email-template.html">Send email guide</a>
+        <a href="privacy-pdpa.html">PDPA / data use</a>
+        <a href="campaigns-promotions.html">Lucky Draw</a>
+        <a href="qarqal-assist.html">Towing coverage</a>
+        <a href="pernama-store.html">Order return / refund</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© PERWIRA SuperApp – Internal Agent Knowledge Management System</p>
+    </div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

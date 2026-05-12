@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Issues – PERWIRA KMS</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+  <main class="container">
+    <article class="kb-article" data-article-id="common-issues" data-category="Common Issues" data-version="1.1" data-last-updated="7 May 2026">
+  <p class="kb-breadcrumb"><a href="KMS.html">Home</a> / Common Issues</p>
+  <h1 class="kb-title">Common Issues – fast handling guide</h1>
+  <div class="kb-meta"><span>Audience: Agents & Supervisors</span><span>Category: Common Issues</span></div>
+
+      <div class="article-governance" aria-label="Article governance metadata">        <span><strong>Version:</strong> 1.1</span>
+        <span><strong>Last updated:</strong> 7 May 2026</span>
+      </div>
+
+
+  <section class="kb-section quick-answer">
+    <h2>Quick answer</h2>
+    <p>Use this page when the user describes a problem rather than a feature. Match the issue, use the recommended response, then log the correct tag and next action.</p>
+  </section>
+
+  <section class="kb-section">
+    <h2>Issue library</h2>
+    <div class="table-wrap">
+      <table class="kms-table scenario-table">
+        <thead><tr><th>Issue</th><th>Recommended response</th><th>Next action / tag</th></tr></thead>
+        <tbody>
+          <tr id="trust-concern"><td><strong>Suspicious / thinks it is a scam</strong><br>“How did you get my number?”</td><td>State that you are from PERWIRA Support, the call may be recorded for QA, and you will not ask for OTP. Offer official email walkthrough or ask user to verify through official website/app stores.</td><td><code>TRUST_CONCERN</code><br>Send verification email; offer callback after verification.</td></tr>
+          <tr id="recording-refused"><td><strong>Refuses call recording</strong></td><td>“Understood. Recording is for quality assurance. If you prefer, I can send a step-by-step email guide instead.”</td><td><code>RECORDING_REFUSED</code><br>Send email guide; do not continue walkthrough if user declines.</td></tr>
+          <tr id="app-not-found"><td><strong>Cannot find app in store</strong></td><td>Confirm spelling “PERWIRA Super App”, try official website download page, correct app store, Huawei AppGallery, and ask user to update store/app if needed.</td><td><code>APP_NOT_FOUND</code><br>Send direct links; escalate if persistent.</td></tr>
+          <tr id="download-fail"><td><strong>Download fails / slow internet</strong></td><td>Suggest Wi‑Fi, retry later, check storage and restart phone. Offer email guide and callback.</td><td><code>DOWNLOAD_FAIL</code><br>Callback after retry.</td></tr>
+          <tr id="login-failed"><td><strong>Login error / invalid credentials</strong></td><td>First confirm user type. Existing DeCart / pre-registered users use Military ID + temporary MyKad password. New / non-DeCart users should register first and create their own password. Then check spacing, leading zeros and correct fields. If still failing, log case and escalate to technical support.</td><td><code>LOGIN_FAILED</code><br>Raise ticket; inform user of follow-up.</td></tr>
+          <tr id="otp"><td><strong>OTP / verification prompt</strong></td><td>Do not request OTP. Tell user to enter OTP themselves and never share it with anyone.</td><td><code>OTP_FLOW</code><br>Escalate if blocked.</td></tr>
+          <tr id="mykad-concern"><td><strong>MyKad temporary password concern</strong><br>For DeCart / pre-registered users only</td><td>Reassure user that MyKad is only used as the temporary password for existing DeCart/pre-registered activation. They key it in themselves and update password immediately after first login. Do not ask user to read MyKad aloud. For new / non-DeCart users, guide them to register and create their own password instead.</td><td><code>PASSWORD_CONCERN</code><br>Proceed only if comfortable; else email guide.</td></tr>
+          <tr id="email-request"><td><strong>User wants everything by email</strong></td><td>Agree and confirm email. Offer callback after they try the guide.</td><td><code>EMAIL_REQUEST</code><br>Send activation email; optional callback.</td></tr>
+          <tr id="complaint"><td><strong>Complaint / angry tone</strong></td><td>Apologize, acknowledge, explain non-sales purpose, offer to stop calling and send one email only if they agree.</td><td><code>COMPLAINT</code><br>Suppress future calls if requested.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kb-section">
+    <h2>Agent reminders</h2>
+    <ul>
+      <li>Never ask for OTP, password, full MyKad reading or sensitive credentials verbally.</li>
+      <li>Always log call outcome, tag, callback request and next action.</li>
+      <li>If user is uncomfortable, switch to email guide instead of pushing the call.</li>
+    </ul>
+  </section>
+  <p style="margin-top:1.5rem;font-size:.9rem;">← <a href="KMS.html">Back to KMS Home</a></p>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><p>© PERWIRA SuperApp – Internal Agent Knowledge Management System</p></div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

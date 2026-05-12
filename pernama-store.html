@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERNAMA Store – Orders, Delivery & Returns</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN ARTICLE -->
+  <main class="container">
+    <article class="kb-article" data-article-id="pernama-store" data-category="PERNAMA Store" data-version="1.0" data-last-updated="7 May 2026">
+      <p class="kb-breadcrumb">
+  <a href="KMS.html#pernama">PERNAMA Store</a> / E‑Marketplace
+</p>
+
+      <h1 class="kb-title">PERNAMA Store – orders, delivery and returns (agent guide)</h1>
+
+      <div class="kb-meta">
+        <span>Audience: Call Center Agents</span>
+        <span>Category: PERNAMA Store</span>
+      </div>
+
+      <div class="article-governance" aria-label="Article governance metadata">        <span><strong>Version:</strong> 1.0</span>
+        <span><strong>Last updated:</strong> 7 May 2026</span>
+      </div>
+
+
+      <!-- SUMMARY -->
+      <section class="kb-section">
+        <h2>Summary</h2>
+        <p>
+          This article gives a high‑level view of how orders, delivery and returns work
+          for PERNAMA E‑Marketplace, based on the official Terms & Conditions of Sale and
+          Use. Use it as a quick reference during calls before going into more detailed
+          flows.
+        </p>
+      </section>
+
+      <!-- WHEN TO USE -->
+      <section class="kb-section">
+        <h2>When to use this article</h2>
+        <ul>
+          <li>User asks who they are actually buying from (PERNAMA vs Third‑Party Vendor).</li>
+          <li>User asks about basic order process, pricing or payment methods.</li>
+          <li>User asks general questions about delivery timing or responsibility.</li>
+          <li>User asks when and how they can return or get a refund.</li>
+        </ul>
+      </section>
+
+      <!-- PRE‑CHECKS -->
+      <section class="kb-section">
+        <h2>Pre‑checks & verification</h2>
+        <ol>
+          <li>Identify if the item was sold by <strong>PERNAMA</strong> or a
+              <strong>Third‑Party Vendor</strong> (check product page / order details).</li>
+          <li>Confirm the **order status** (placed, dispatched, delivered, cancelled).</li>
+          <li>Confirm key details: order ID, item name, order date, delivery address.</li>
+        </ol>
+      </section>
+
+      <!-- 1. WHO IS THE MERCHANT -->
+      <section class="kb-section">
+        <h2>1. Who is the customer actually buying from?</h2>
+        <ul>
+          <li>The E‑Marketplace provides a place for sales between <strong>Buyer</strong>
+              and <strong>Merchant</strong> (PERNAMA or a Third‑Party Vendor).</li>
+          <li>If the item is sold by PERNAMA and the order is accepted,
+              the contract is directly between the Buyer and PERNAMA.</li>
+          <li>If the item is sold by a Third‑Party Vendor and that vendor accepts,
+              the contract is between Buyer and that vendor. PERNAMA is
+              <em>not a party</em> to that contract.</li>
+        </ul>
+      </section>
+
+      <!-- 2. ORDERS & PRICING -->
+      <section class="kb-section">
+        <h2>2. Orders and pricing (quick view)</h2>
+        <ul>
+          <li>Product information and prices on the site are an
+              <strong>invitation to treat</strong> – the user makes an offer when placing an order.</li>
+          <li>The order becomes a <strong>binding contract</strong> only when the Merchant
+              issues a **dispatch confirmation**.</li>
+          <li>Prices shown include applicable taxes but usually <strong>exclude delivery
+              fees</strong>.</li>
+          <li>If a product is mispriced, the Merchant can cancel the order even after
+              dispatch, but must notify the Buyer.</li>
+        </ul>
+      </section>
+
+      <!-- 3. PAYMENT BASICS -->
+      <section class="kb-section">
+        <h2>3. Payment basics</h2>
+        <p style="font-size: 0.9rem; color: #4b5563;">
+          Use this only as a high‑level summary; details depend on the specific payment
+          method and integration.
+        </p>
+        <ul>
+          <li>Payments are made via methods listed in the E‑Marketplace (cards, online
+              banking, e‑wallets, COD/POD where allowed).</li>
+          <li>Payment is generally charged only after the Merchant accepts the order
+              (contract formed).</li>
+          <li>For installment or Easy Payment Plans, there are additional conditions
+              (fees, cancellation rules) defined in the full T&Cs.</li>
+        </ul>
+      </section>
+
+      <!-- 4. DELIVERY OVERVIEW -->
+      <section class="kb-section">
+        <h2>4. Delivery – what agents should remember</h2>
+        <ul>
+          <li>Delivery is to the address specified by the Buyer in the order.</li>
+          <li>Delivery dates are **approximate**; time is generally <strong>not of the essence</strong>.</li>
+          <li>PERNAMA / Merchant is not liable for delays caused by factors outside their
+              control (logistics issues, disasters, etc.).</li>
+          <li>If the Merchant fails to deliver within a reasonable time, the Buyer can
+              demand performance again and, if still not completed, terminate the
+              contract for undelivered items and claim limited compensation.</li>
+        </ul>
+      </section>
+
+      <!-- 5. RETURNS & REFUNDS (HIGH LEVEL) -->
+      <section class="kb-section">
+        <h2>5. Returns and refunds – high level</h2>
+        <p style="font-size: 0.9rem; color: #4b5563;">
+          The detailed rules are in the Return Policy and the Terms & Conditions of Sale.
+          This is the quick call‑handling summary.
+        </p>
+        <ul>
+          <li>Most non‑perishable goods can be returned according to the applicable
+              <strong>Return Policy</strong> logo shown on the product page.</li>
+          <li>Buyer must initiate returns via the E‑Marketplace (Return Form / support
+              channel) and return within the stated eligibility period.</li>
+          <li>Valid reasons typically include: defective/damaged on delivery, wrong item,
+              item not matching description/specs, not fitting (for some fashion items),
+              and other reasons allowed by the policy.</li>
+          <li>Perishable goods and some specific categories may <strong>not</strong> be returnable
+              except for damage on arrival.</li>
+          <li>Refunds are usually processed via the **original payment method** (or
+              E‑Marketplace wallet for COD/POD), subject to processing timelines.</li>
+        </ul>
+      </section>
+
+      <!-- 6. WHAT TO SAY -->
+      <section class="kb-section">
+        <h2>6. What to say to the customer</h2>
+
+        <h3>Explaining who is responsible</h3>
+        <blockquote>
+          “You are buying through the PERNAMA E‑Marketplace, but the contract is with the
+          Merchant listed on the product page. For some items that’s PERNAMA, and for
+          others it’s a third‑party vendor. I’ll check who your Merchant is and help you
+          based on their terms.”
+        </blockquote>
+
+        <h3>Explaining returns in simple terms</h3>
+        <blockquote>
+          “Most items can be returned if they arrive damaged, incorrect, or very different
+          from what was described. The exact rules follow the Return Policy for that
+          product, so I’ll check your order and confirm what applies in your case.”
+        </blockquote>
+      </section>
+
+      <!-- 7. SYSTEM ACTIONS -->
+      <section class="kb-section">
+        <h2>7. System actions & documentation</h2>
+        <ul>
+          <li>Open the user’s order details and confirm the Merchant (PERNAMA or
+              Third‑Party Vendor).</li>
+          <li>Check the product’s Return Policy logo and eligibility window.</li>
+          <li>Record in your notes which version of the T&Cs / Return Policy you referred to.</li>
+          <li>If needed, create a case/ticket and link the order ID plus a short summary
+              of the user’s issue and what you advised.</li>
+        </ul>
+      </section>
+
+      <!-- POLICY REFERENCES -->
+      <section class="kb-section kb-policy">
+        <h2>Policy references</h2>
+        <ul>
+          <li>“PERNAMA E‑MARKETPLACE – TERMS AND CONDITIONS OF SALE (Updated)” –
+              especially Sections 2 (Basis of the Contract), 3 (Orders and Specifications),
+              4 (Price), 5 (Payment), 6 (Delivery), 7 (Return, Refund and Replacement).</li>
+          <li>“PERNAMA E‑MARKETPLACE: TERMS & CONDITIONS OF USE (Updated)” – general
+              use of the E‑Marketplace.</li>
+          <li>The product‑specific Return Policy referenced on the product page.</li>
+        </ul>
+        <p class="kb-note">
+          This page is an internal summary to help agents on calls. In case of any
+          difference, always follow the latest official Terms & Conditions and Return
+          Policy published for PERNAMA E‑Marketplace.
+        </p>
+      </section>
+       <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+        ← <a href="KMS.html">Back to KMS Home</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© PERWIRA SuperApp – Internal Call Center Knowledge Base</p>
+    </div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERWIRA App – Login & Profile</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN ARTICLE -->
+  <main class="container">
+    <article class="kb-article" data-article-id="perwira-app" data-category="PERWIRA App" data-version="1.1" data-last-updated="7 May 2026">
+      <p class="kb-breadcrumb">
+  <a href="KMS.html#app">PERWIRA App</a> / Login & Profile
+</p>
+
+      <h1 class="kb-title">PERWIRA App – sign‑up, login and profile issues</h1>
+
+      <div class="kb-meta">
+        <span>Audience: Call Center Agents</span>
+        <span>Category: PERWIRA App</span>
+      </div>
+
+      <div class="article-governance" aria-label="Article governance metadata">        <span><strong>Version:</strong> 1.1</span>
+        <span><strong>Last updated:</strong> 7 May 2026</span>
+      </div>
+
+
+      <!-- SUMMARY -->
+      <section class="kb-section">
+        <h2>Summary</h2>
+        <p>
+          This article gives agents a quick guide for common PERWIRA App account
+          issues: sign‑up eligibility, login problems, password reset, biometric
+          login, and profile / family member management, based mainly on the
+          PERWIRA Super App KMS guide.
+        </p>
+      </section>
+      <section class="kb-section quick-answer">
+        <h2>Outbound activation reference</h2>
+        <ul>
+          <li><strong>Existing DeCart / pre-registered users:</strong> log in with <strong>Military ID</strong> as username and <strong>MyKad number</strong> as temporary password.</li>
+          <li><strong>New / non-DeCart users:</strong> register in the app using the applicable Military ID or MyKad ID and create their own password.</li>
+          <li>Agents must not ask users to read out MyKad number, password, PIN or OTP. The user enters sensitive details themselves.</li>
+          <li>If the user is on the same phone, ask them to use speaker mode. If not comfortable, send the email guide and schedule callback.</li>
+        </ul>
+      </section>
+
+      <!-- WHEN TO USE -->
+      <section class="kb-section">
+        <h2>When to use this article</h2>
+        <ul>
+          <li>User cannot complete sign‑up (OTP, referral code, ID upload, biometrics).</li>
+          <li>User cannot log in (wrong ID/MYKAD, password, OTP, rejected account).</li>
+          <li>User asks about changing profile, adding family members, or deleting account.</li>
+        </ul>
+      </section>
+
+      <!-- PRE‑CHECKS -->
+      <section class="kb-section">
+        <h2>Pre‑checks & verification</h2>
+        <ol>
+          <li>Confirm user category: Armed Forces, Veteran, MINDEF Civilian, Family.</li>
+          <li>Confirm whether the user is at **Sign‑Up** stage or already has an **approved account**.</li>
+          <li>Ask which screen / error message they see (e.g. “User already registered”,
+              “Application pending”, “Invalid credentials”).</li>
+        </ol>
+      </section>
+
+      <!-- 1. SIGN‑UP FLOW (HIGH LEVEL) -->
+      <section class="kb-section">
+        <h2>1. Sign‑up flow (high level)</h2>
+        <ol>
+          <li>User launches the app → taps <strong>Sign‑Up</strong>.</li>
+          <li>Enters Malaysian phone number + category (Armed Forces, Veteran,
+              MINDEF Civilian, Family) and accepts Terms & Conditions + Privacy Policy.</li>
+          <li>Receives OTP via WhatsApp → enters OTP to verify phone.</li>
+          <li>Creates password.</li>
+          <li>Uploads ID:
+            <ul>
+              <li>Military ID for Armed Forces/Veterans</li>
+              <li>MYKAD for civilians/family members</li>
+            </ul>
+          </li>
+          <li>Confirms pre‑filled personal data (name, gender, MYKAD, Military ID, etc.).</li>
+          <li>Completes <strong>facial biometric scan</strong> holding ID card.</li>
+          <li>Submits application → waits for status (Approved / Rejected / Resubmission).</li>
+        </ol>
+      </section>
+
+      <!-- 2. COMMON SIGN‑UP ISSUES -->
+      <section class="kb-section">
+        <h2>2. Common sign‑up issues & quick responses</h2>
+
+        <h3>“User already registered. Please login.”</h3>
+        <ul>
+          <li>Explain that the phone number / ID is already tied to an accepted account.</li>
+          <li>Guide the user to the <strong>Login</strong> flow instead.</li>
+        </ul>
+
+        <h3>“Application already submitted and is pending approval.”</h3>
+        <ul>
+          <li>Explain that the application is under review (typical 1–3 business days,
+              can vary with workload).</li>
+          <li>Advise the user to wait for an approval/rejection notification.</li>
+        </ul>
+
+        <h3>Incorrect OTP / no OTP received</h3>
+        <ul>
+          <li>Ask the user to check WhatsApp and network connection.</li>
+          <li>Remind them to wait 60 seconds then tap **Resend OTP**.</li>
+        </ul>
+
+        <h3>Family member referral code invalid</h3>
+        <ul>
+          <li>Confirm that the Armed Forces family member has created the family entry
+              in their app and given the correct phone number+referral code.</li>
+          <li>Advise the family member to check the **My Family** section if needed.</li>
+        </ul>
+      </section>
+
+      <!-- 3. LOGIN & PASSWORD RESET -->
+      <section class="kb-section">
+        <h2>3. Login & password reset</h2>
+
+        <h3>Standard login</h3>
+        <ul>
+          <li>User chooses <strong>Login</strong>.</li>
+          <li>Enters ID Number / MYKAD + password → taps Login.</li>
+          <li>If correct, they are redirected to Dashboard.</li>
+        </ul>
+
+        <h3>“Invalid credentials” at login</h3>
+        <ul>
+          <li>Ask user to confirm they use the correct ID type (Military ID vs MYKAD).</li>
+          <li>If password is forgotten, guide them to **Forgot Password** and reset via OTP.</li>
+        </ul>
+
+        <h3>Forgot Password flow</h3>
+        <ol>
+          <li>On Login screen tap <strong>Forgot Password</strong>.</li>
+          <li>Enter registered phone number → Send OTP.</li>
+          <li>Enter OTP from WhatsApp → set and confirm new password.</li>
+          <li>Login with new password.</li>
+        </ol>
+      </section>
+
+      <!-- 4. BIOMETRIC LOGIN -->
+      <section class="kb-section">
+        <h2>4. Biometric login (Touch ID / Face ID)</h2>
+        <ul>
+          <li>Available if the device supports it and user has enabled it in <strong>Settings & Privacy</strong>.</li>
+          <li>On Login screen user taps biometric icon and authenticates with device Face/Touch ID.</li>
+        </ul>
+
+        <h3>“Biometric authentication failed. Try again or use your password.”</h3>
+        <ul>
+          <li>Advise user to log in using password first.</li>
+          <li>Ask them to re‑enable biometric in phone OS and in the app settings if needed.</li>
+        </ul>
+      </section>
+
+      <!-- 5. PROFILE & FAMILY MANAGEMENT -->
+      <section class="kb-section">
+        <h2>5. Profile & family management (My Profile)</h2>
+        <ul>
+          <li>Users can update: email, phone, additional communication method,
+              DOB, gender, profile picture.</li>
+          <li>Name, user type, ID/Military ID are locked.</li>
+          <li>Armed Forces/Veteran users can manage family members via <strong>My Family</strong>:
+            <ul>
+              <li>View and share referral code.</li>
+              <li>Add 1 primary + 2 secondary family members.
+              </li>
+              <li>Edit or delete linked family member accounts.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6. ACCOUNT DELETION & REACTIVATION -->
+      <section class="kb-section">
+        <h2>6. Account deletion & reactivation</h2>
+        <ul>
+          <li>Users can request deletion via <strong>Settings & Privacy → Delete Account</strong>.</li>
+          <li>After confirmation, they are logged out and redirected to Login screen.</li>
+          <li>Data deletion is processed over time; some anonymised data may be
+              retained for legal / debugging reasons.</li>
+          <li>To reinstate after deletion, they must contact support (per KMS guide).</li>
+        </ul>
+      </section>
+
+      <!-- 7. WHAT TO SAY -->
+      <section class="kb-section">
+        <h2>7. What to say to the customer</h2>
+
+        <h3>Explaining sign‑up status</h3>
+        <blockquote>
+          “I can see that your application is currently in <status>. Approval usually
+          takes 1 to 3 business days, but it can vary. Once it’s approved, you’ll receive
+          a notification and can log in with your ID and password.”
+        </blockquote>
+
+        <h3>Explaining login problems</h3>
+        <blockquote>
+          “If you get ‘Invalid credentials’, it usually means the ID or password doesn’t
+          match. Let’s reset your password using the phone number registered with your
+          account so you can log in again.”
+        </blockquote>
+      </section>
+
+      <!-- 8. SYSTEM ACTIONS -->
+      <section class="kb-section">
+        <h2>8. System actions & documentation</h2>
+        <ul>
+          <li>Check the user’s account status (Pending / Accepted / Rejected / Resubmission).</li>
+          <li>Look at recent login attempts or error codes if available.</li>
+          <li>Record which guidance you provided (e.g. OTP resend, password reset, re‑apply).
+          </li>
+        </ul>
+      </section>
+
+
+      <!-- OUTBOUND ACTIVATION NOTES -->
+      <section class="kb-section quick-answer">
+        <h2>Outbound activation notes</h2>
+        <ul>
+          <li><strong>Existing DeCart / pre-registered users:</strong> user logs in using <strong>Military ID</strong> as username and <strong>MyKad number</strong> as temporary password.</li>
+          <li><strong>New / non-DeCart users:</strong> user registers directly in the app using the applicable Military ID or MyKad ID and creates their own password.</li>
+          <li>Agent must not ask user to read out MyKad, OTP, password or PIN verbally.</li>
+          <li>For DeCart users, the user keys in credentials themselves and updates the password after first login.</li>
+          <li>If user is using the same phone, ask them to enable speaker mode or send the email guide.</li>
+          <li>If login fails after checking spacing, leading zeros and correct fields, raise a technical ticket and schedule follow-up.</li>
+        </ul>
+      </section>
+
+      <!-- POLICY REFERENCES -->
+      <section class="kb-section kb-policy">
+        <h2>Policy references</h2>
+        <ul>
+          <li>“PERWIRA SUPER APP KMS (Knowledge Management System)” – Sign‑Up,
+              Login, My Profile, My Family, Account Deletion and FAQs sections.</li>
+          <li>“PERNAMA E‑MARKETPLACE: TERMS & CONDITIONS OF USE (Updated)” – general
+              platform use, where applicable.</li>
+        </ul>
+        <p class="kb-note">
+          This page is a simplified internal guide. For final decisions on eligibility,
+          rejection, and data handling, always follow the latest official documents.
+        </p>
+      </section>
+       <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+        ← <a href="KMS.html">Back to KMS Home</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© PERWIRA SuperApp – Internal Call Center Knowledge Base</p>
+    </div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

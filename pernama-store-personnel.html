@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERNAMA Store Personnel Knowledge Page</title>
+  <link rel="stylesheet" href="pernama-personnel.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraStorePersonnelTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body class="personnel-page" data-personnel-protected="true">
+  <div class="pernama-page-loader" id="pernamaPageLoader" aria-label="Loading PERNAMA STORE LEARNING">
+    <div class="pernama-loader-card">
+      <div class="pernama-loader-ring" aria-hidden="true"></div>
+      <img src="perwira-logo-white.png" alt="PERWIRA Logo" class="pernama-loader-logo" />
+      <p class="pernama-loader-title">PERNAMA STORE LEARNING</p>
+      <p class="pernama-loader-subtitle">Preparing learning portal...</p>
+    </div>
+  </div>
+
+  <aside class="personnel-sidebar">
+    <a class="personnel-sidebar-brand" href="pernama-store-personnel.html" aria-label="PERNAMA Store Personnel Home">
+      <img src="perwira-logo-white.png" alt="PERWIRA Logo" />
+      <span>Store Personnel</span>
+    </a>
+    <nav class="personnel-nav" aria-label="PERNAMA Store Personnel navigation">
+      <a href="#overview" class="is-active">Overview</a>
+      <a href="#login">Login</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#orders">Order Management</a>
+      <a href="#stores">Store Management</a>
+      <a href="#catalog">Product Catalog</a>
+      <a href="#users">User Management</a>
+      <a href="#inventory">Inventory</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#audit">Audit Log</a>
+      <a href="#banner">Banner Hub</a>
+      <a href="#account">Account Management</a>
+      <a href="#order-log">Order Log</a>
+      <a href="#support">Support Scenarios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="personnel-main">
+    <header class="personnel-topbar">
+      <button class="personnel-mobile-menu" type="button" aria-label="Open menu">☰</button>
+      <div>
+        <p class="personnel-kicker">PERNAMA Store Personnel Knowledge Page</p>
+        <h1>PERNAMA CMS & PERWIRA Super App Environment</h1>
+      </div>
+      <div class="personnel-top-actions">
+        <button class="theme-toggle personnel-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+        <button class="personnel-logout" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="personnel-content">
+      <section class="personnel-hero" id="overview">
+        <div>
+          <p class="personnel-kicker">Learning & Operations Reference</p>
+          <h2>Browse, learn and support store operations with one structured guide.</h2>
+          <p>The Pernama Shop CMS User Guide helps store personnel understand how to navigate the CMS, manage orders, oversee store/product/inventory records, handle user roles, and support day-to-day PERNAMA Shop operations in alignment with the wider PERWIRA platform.</p>
+        </div>
+        <div class="personnel-hero-card">
+          <span>Access Type</span>
+          <strong>Store Personnel Only</strong>
+          <small>Separate from Admin CMS</small>
+        </div>
+      </section>
+
+      <section class="personnel-search-panel">
+        <label for="personnelSearch">Search this knowledge page</label>
+        <input id="personnelSearch" type="search" placeholder="Search: OTP, invalid PIN, product catalog, inventory, banner, audit log" />
+      </section>
+
+      <section class="personnel-grid personnel-role-grid">
+        <article><strong>Admin</strong><p>Dashboard, Order Management, Store Management, Product Catalog, Inventory Management, User Management, Analytics, Banner Hub and Audit Logs.</p></article>
+        <article><strong>Store Manager</strong><p>Dashboard, Order Management, Store Management, Product Catalog, Inventory Management, User Management, Analytics, Banner Hub and Audit Logs, subject to assigned store permissions.</p></article>
+        <article><strong>Store Clerk</strong><p>Dashboard and Order Management only.</p></article>
+      </section>
+
+      <section class="personnel-section" id="login" data-section-text="login first time password reset otp forgot password remember me role access email account locked">
+        <div class="section-head"><span>01</span><h2>Login</h2></div>
+        <div class="personnel-card">
+          <h3>Overview</h3>
+          <p>The Login feature allows authorised users to securely access the PERNAMA CMS. It supports first-time login with password reset enforcement, OTP-based password recovery, standard login with Remember Me, and role-based access controls.</p>
+          <h3>Before using this feature</h3>
+          <ul>
+            <li>Registered CMS PERNAMA account with valid email address.</li>
+            <li>First-time users receive a system-generated password via email.</li>
+            <li>Password recovery requires access to the registered email inbox to receive OTP.</li>
+            <li>Stable internet connection and latest version of Chrome, Edge, Firefox or Safari.</li>
+          </ul>
+        </div>
+        <div class="personnel-step-grid">
+          <article><strong>First-Time Login</strong><ol><li>Open CMS PERNAMA login URL from welcome email.</li><li>Enter email and system-generated password.</li><li>Verify OTP sent to registered email.</li><li>Create and verify new password.</li><li>Proceed to Dashboard.</li></ol></article>
+          <article><strong>Forgot Password</strong><ol><li>Click Forgot Password.</li><li>Enter registered email.</li><li>OTP is sent to email.</li><li>OTP expires after 60 seconds.</li><li>After 3 failed OTP attempts, account is locked.</li><li>Create new password and log in again.</li></ol></article>
+          <article><strong>Standard Login</strong><ol><li>Enter registered email and password.</li><li>Tick Remember Me if needed.</li><li>Click Login.</li><li>System redirects to Dashboard.</li></ol></article>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="dashboard" data-section-text="dashboard order volume pending picked low stock revenue sales analytics recent order history mark collected invalid pin expired orders">
+        <div class="section-head"><span>02</span><h2>Dashboard</h2></div>
+        <div class="personnel-card">
+          <p>The Dashboard gives users a centralised view of store performance, order history and latest order status. Admins can switch stores, Managers see store-specific analytics, and Clerks see basic order information without analytics or revenue data.</p>
+          <div class="personnel-table-wrap"><table><thead><tr><th>Role</th><th>Dashboard Data</th></tr></thead><tbody><tr><td>Admin</td><td>Order Volume, Pending Orders, Picked Orders, Low Stock Alerts, Total Revenue, Sales Analytics, Order Status Chart and Recent Order History.</td></tr><tr><td>Store Manager</td><td>Store-specific Order Volume, Pending Orders, Picked Orders, Low Stock Alerts, Total Revenue, Sales Analytics, Order Status Chart and Recent Order History.</td></tr><tr><td>Store Clerk</td><td>Order Volume, Pending Orders, Picked Orders, Low Stock Alerts, Order Status Chart and Recent Order History.</td></tr></tbody></table></div>
+          <h3>Key actions</h3>
+          <ul><li>Sort Order History by clicking column headers.</li><li>Update order status to Processing or Ready to Pick.</li><li>Mark as Collected using valid customer Order PIN.</li><li>If invalid PIN is entered, system displays error and inventory will not change.</li><li>View expired order details including reason, order ID and customer information.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="orders" data-section-text="order management direct active expired cancelled orders filters export status processing ready to pick collected order pin print order summary">
+        <div class="section-head"><span>03</span><h2>Order Management</h2></div>
+        <div class="personnel-card">
+          <p>Order Management lets users view, filter, update and export order information. Orders are organised into Direct Orders, Expired Orders and Cancelled Orders.</p>
+          <div class="personnel-module-list">
+            <div><strong>Active / Direct Orders</strong><p>View Order ID, Customer Name, Order Date & Time, Payment Method, Order Status, Store Name, Total Amount and Actions. Search by Order ID, Customer Name or Date.</p></div>
+            <div><strong>Updating Orders</strong><p>Open View Details, update status to Processing or Ready to Take, or mark Collected using a valid PIN. Successful PIN verification updates inventory, refreshes order timeline and notifies customer.</p></div>
+            <div><strong>Expired Orders</strong><p>Filter by Date Range, Expiry Reason, Order Time and Store Location for Admin. View details to see expiry reason and order information.</p></div>
+            <div><strong>Cancelled Orders</strong><p>Search, filter by date range, export schedule and view customer, cart, timeline and store details.</p></div>
+            <div><strong>Export / Print</strong><p>Export table as XLS/CSV and print order summary as PDF from order details.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="stores" data-section-text="store management store id manager location edit store calendar add new store duplicate store code admin store manager">
+        <div class="section-head"><span>04</span><h2>Store Management</h2></div>
+        <div class="personnel-card">
+          <p>Store Management allows Admin and Store Manager users to view, filter, update and export store information. Admins can manage multiple stores; Store Managers manage their assigned store.</p>
+          <ul><li>Search by Store ID, Name, Location or Manager Name.</li><li>Admin can filter by store/location and add new stores.</li><li>Admin can edit all fields except Store ID.</li><li>Store Manager can edit Operating Hours, Status and Store Calendar only.</li><li>Store Calendar can block or unblock holiday/unavailable dates.</li><li>Duplicate Store Code blocks submission and displays an error.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="catalog" data-section-text="product catalog sku product name category subcategory price status image import export archive draft active inventory excel jpg png duplicate sku">
+        <div class="section-head"><span>05</span><h2>Product Catalog</h2></div>
+        <div class="personnel-card">
+          <p>The Product Catalog module allows Admin users to manage products available in the system. Users can view, search, filter, add, edit, import, export and archive products. Inventory is tracked but cannot be manually edited here.</p>
+          <div class="personnel-table-wrap"><table><thead><tr><th>Action</th><th>Key Notes</th></tr></thead><tbody><tr><td>Search / Filter</td><td>Search by SKU, product name, category or subcategory. Filter by category, dynamic subcategory, status and price range.</td></tr><tr><td>Add Product</td><td>Required fields: SKU, Product Name, Price, Status, Image and Category. Optional fields include Weight, Units and Dimensions.</td></tr><tr><td>Archive Product</td><td>Open View Details, click Product Archive and confirm. Product switches to Archived and is hidden from active product list.</td></tr><tr><td>Import Product Data</td><td>Excel must include SKU, Product Name, Category, Subcategory, Price, Status and Product Image. Inventory is set to zero after import.</td></tr><tr><td>Image Rules</td><td>Product images must be JPG or PNG.</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="users" data-section-text="user management admin store manager store clerk add user duplicate email active inactive assigned store role">
+        <div class="section-head"><span>06</span><h2>User Management</h2></div>
+        <div class="personnel-card">
+          <p>User Management allows Admin and Store Manager users to manage user profiles. Admins have full access across all roles and stores. Store Managers can manage Store Clerks assigned to their stores.</p>
+          <ul><li>Admins can view all users across stores and roles.</li><li>Store Managers can only view Store Clerks assigned to their store.</li><li>Add User requires Full Name, Email, Phone Number, Role, Assigned Store and Account Status where applicable.</li><li>Duplicate emails are blocked by the system.</li><li>Inactive users cannot log in.</li><li>New users receive a welcome email with setup instructions.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="inventory" data-section-text="inventory management stock quantity import data export sku in stock reserved available store selector low stock price filter">
+        <div class="section-head"><span>07</span><h2>Inventory Management</h2></div>
+        <div class="personnel-card">
+          <p>Inventory Management allows Store Managers and Admins to view, search, filter, update and export/import inventory data. Store Managers manage assigned stores only; Admins can view all stores and filter by Store Selector.</p>
+          <ul><li>Search by SKU, product name, category or subcategory.</li><li>Filter by price slider or manual price input.</li><li>Only quantity fields can be edited during Update Inventory.</li><li>Export current table data as Excel.</li><li>Import CSV/XLS with SKU, Product Name, In Stock, Reserved and Available.</li><li>Inventory import matches existing SKU only; it cannot create new products.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="analytics" data-section-text="analytics dashboard inventory availability order success rate average customer spend best selling products store selector no data available">
+        <div class="section-head"><span>08</span><h2>Analytics</h2></div>
+        <div class="personnel-card">
+          <p>The Analytics Dashboard provides visual views of store performance. Admins can view all stores and switch using Store Selector; Store Managers see assigned store metrics only.</p>
+          <div class="personnel-grid"><article><strong>Inventory Availability</strong><p>Weekly, monthly and yearly views.</p></article><article><strong>Order Success Rate</strong><p>Percentage of completed orders over time.</p></article><article><strong>Average Customer Spend</strong><p>Monthly or yearly average spend per customer.</p></article><article><strong>Best-Selling Products</strong><p>Top 6 popular products for the current month.</p></article></div>
+          <p class="personnel-note">If there is insufficient historical data, charts display “No data available”.</p>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="audit" data-section-text="audit log date timestamp user id username access level feature action export filters admin">
+        <div class="section-head"><span>09</span><h2>Audit Log</h2></div>
+        <div class="personnel-card">
+          <p>Audit Log records chronological system events for transparency and compliance. Admins can track actions, filter logs and export for reporting or auditing.</p>
+          <ul><li>Table fields include Date & Timestamp, User ID, Username, Level of Access, Feature and Action.</li><li>Search by User ID; search is case-insensitive and includes inactive users.</li><li>Filter by Feature, Date Range and Access Level.</li><li>Filters can be combined for more accurate results.</li><li>Export logs in CSV or XLSX format.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="banner" data-section-text="banner hub promotions image jpg png 64mb 1200x300 header sidebar upload drag drop publish placement">
+        <div class="section-head"><span>10</span><h2>Banner Hub</h2></div>
+        <div class="personnel-card">
+          <p>Banner Hub allows Admin users to upload, manage and place banners on the PERNAMA Shop front-end app for promotions, offers and new product additions.</p>
+          <ul><li>Supported image formats: JPG and PNG.</li><li>Maximum file size: 64 MB.</li><li>Recommended dimensions: 1200x300px.</li><li>Upload by drag-and-drop or file picker.</li><li>Preview image before saving changes.</li><li>Select placement such as Header or Sidebar before publishing.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="account" data-section-text="account management profile picture first name last name change password email phone locked logout sessions">
+        <div class="section-head"><span>11</span><h2>Account Management</h2></div>
+        <div class="personnel-card">
+          <p>Account Management lets users update profile details, upload/change profile pictures and update passwords securely.</p>
+          <ul><li>Access My Profile by tapping profile picture in the top right corner.</li><li>Editable fields: First Name and Last Name.</li><li>Email and phone number are locked for security.</li><li>Profile picture supports PNG, JPEG and JPG.</li><li>Password must be at least 8 characters long.</li><li>Changing password logs out active sessions on other devices.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="order-log" data-section-text="order log order id search submit order details print summary invalid order id direct order status expire processing ready pickup collected">
+        <div class="section-head"><span>12</span><h2>Order Log</h2></div>
+        <div class="personnel-card">
+          <p>Order Log provides sidebar shortcuts for all users to quickly retrieve complete order details by entering a valid Order ID. It helps save time and supports record keeping.</p>
+          <ul><li>Select Order Log from the sidebar menu.</li><li>Enter valid Order ID and click Submit.</li><li>System displays order details page.</li><li>For direct orders, users can update status to Processing, Ready for Pickup, Collected or mark as Expired where applicable.</li><li>Print Order Summary downloads the order receipt.</li></ul>
+        </div>
+      </section>
+
+      <section class="personnel-section" id="support" data-section-text="support scenarios error messages invalid email password otp expired account locked invalid pin unable update order status no data available access denied duplicate sku unsupported file format">
+        <div class="section-head"><span>13</span><h2>Customer Support Scenarios</h2></div>
+        <div class="personnel-card">
+          <div class="personnel-table-wrap"><table><thead><tr><th>Module</th><th>Scenario / Error</th><th>Support Action</th></tr></thead><tbody>
+            <tr><td>Login</td><td>Invalid email or password</td><td>Verify account status and assist password reset if needed.</td></tr>
+            <tr><td>Login</td><td>OTP Expired / Account Locked</td><td>Ask user to request new OTP; verify identity and unlock account where authorised.</td></tr>
+            <tr><td>Dashboard / Orders</td><td>Invalid PIN</td><td>Verify correct order details and PIN with customer before marking as collected.</td></tr>
+            <tr><td>Dashboard</td><td>Unable to load dashboard data</td><td>Check server status and internet connection.</td></tr>
+            <tr><td>Order Management</td><td>No data available</td><td>Confirm Order ID, customer name and date range.</td></tr>
+            <tr><td>Store Management</td><td>Store Code already exists</td><td>Verify uniqueness of Store Code and guide user to use another code.</td></tr>
+            <tr><td>Product Catalog</td><td>Unable to import files / duplicate SKU / invalid image</td><td>Check file format, required columns, unique SKU and JPG/PNG image requirement.</td></tr>
+            <tr><td>User Management</td><td>Duplicate email</td><td>Advise user to provide unique email address.</td></tr>
+            <tr><td>Inventory</td><td>No matching results</td><td>Confirm search term or filter criteria.</td></tr>
+            <tr><td>Banner Hub</td><td>Unsupported format or file exceeds 64MB</td><td>Advise JPG/PNG and compress image below 64MB.</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+
+      <section class="personnel-section" id="faq" data-section-text="frequently asked questions faq login dashboard order management store management product catalog user management inventory analytics audit logs banner hub account management order log">
+        <div class="section-head"><span>14</span><h2>Frequently Asked Questions</h2></div>
+        <div class="personnel-faq">
+          <details open><summary>Login</summary><ul><li><strong>I did not receive OTP email.</strong> Check spam/junk, use Resend OTP, and contact support if issue persists.</li><li><strong>Account locked?</strong> Contact support to verify identity and regain access.</li><li><strong>Can Store Clerk become Manager?</strong> Role changes are processed by Super Admin.</li></ul></details>
+          <details><summary>Dashboard</summary><ul><li><strong>Why no analytics or revenue?</strong> Only Admin and Manager roles can access analytics; Clerk sees basic order details.</li><li><strong>Can Admin change selected store?</strong> Yes, use Select Store.</li><li><strong>What happens when order is Collected?</strong> Status updates, inventory adjusts, and customer is informed.</li><li><strong>What is Pending Orders?</strong> Orders placed by PERWIRA app users but not yet processed by store.</li></ul></details>
+          <details><summary>Order Management</summary><ul><li><strong>Why can’t I see all stores?</strong> Only Admin users manage multiple stores.</li><li><strong>Wrong PIN?</strong> System displays Invalid PIN and order is not updated.</li><li><strong>Can expired order be cancelled/restored?</strong> No, expired orders cannot be restored.</li><li><strong>Why orders expire automatically?</strong> If not collected before 12 noon the next day after Ready for Pickup.</li><li><strong>Can I bulk export?</strong> Yes, export current table in XLS or CSV.</li></ul></details>
+          <details><summary>Store Management</summary><ul><li><strong>Who can access?</strong> Admin and Store Manager.</li><li><strong>Can Store Manager add stores?</strong> No, only Admin can add stores.</li><li><strong>Store Code exists?</strong> Use unique Store Code or contact support.</li><li><strong>How to block/unblock calendar date?</strong> Use Store Calendar, select or deselect date, then save.</li></ul></details>
+          <details><summary>Product Catalog</summary><ul><li><strong>Who can access?</strong> Admin users only.</li><li><strong>Can inventory quantity be edited here?</strong> No, inventory is managed separately.</li><li><strong>Incomplete Excel import?</strong> System rejects file; fix format and required fields.</li><li><strong>Status difference?</strong> Active is available, Draft is not active yet, Archived is hidden from active list.</li></ul></details>
+          <details><summary>User Management</summary><ul><li><strong>Who can access?</strong> Admin and Store Manager.</li><li><strong>What can Store Manager see?</strong> Store Clerks assigned to their store.</li><li><strong>Duplicate email?</strong> System blocks duplicate registered email.</li><li><strong>Inactive user?</strong> Cannot log in.</li></ul></details>
+          <details><summary>Inventory / Analytics / Audit / Banner</summary><ul><li><strong>Inventory cannot edit product name/SKU?</strong> These are controlled in Product Catalog.</li><li><strong>Can inventory be bulk updated?</strong> Yes, use Import Data with proper file format.</li><li><strong>No data in analytics?</strong> Store has no order data available.</li><li><strong>Audit Log missing?</strong> Only Admin users can access Audit Log.</li><li><strong>Banner format?</strong> JPG/PNG only, maximum 64MB.</li></ul></details>
+          <details><summary>Account Management / Order Log</summary><ul><li><strong>Can email or phone be changed?</strong> No, contact IT Support for security reasons.</li><li><strong>Change password requirement?</strong> Minimum 8 characters and logs out other sessions.</li><li><strong>Can Order Log search without Order ID?</strong> No, valid Order ID is required.</li><li><strong>Wrong Order ID?</strong> System shows Invalid Order ID; double-check and retry.</li></ul></details>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="pernama-personnel.js"></script>
+</body>
+</html>

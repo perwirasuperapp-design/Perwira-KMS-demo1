@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERWIRA Outbound Activation Call Script</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('perwiraKmsAgentTheme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="KMS.html" aria-label="PERWIRA KMS Home">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="brand-logo" />
+        <span class="brand-text">KMS</span>
+      </a>
+
+      <nav class="nav header-nav" aria-label="Header tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+</div>
+  </header>
+
+  <div class="sidebar-overlay" data-sidebar-close></div>
+
+  <aside class="side-nav" id="sideNav" aria-label="Knowledge navigation">
+    <div class="side-nav-header">
+      <div>
+        <p class="side-nav-kicker">PERWIRA KMS</p>
+        <h2>Knowledge Base</h2>
+      </div>
+      <button class="side-nav-close" type="button" aria-label="Close navigation menu" data-sidebar-close>×</button>
+    </div>
+
+    <div class="side-nav-content">
+      <div class="side-nav-section">
+        <p class="side-nav-label">Main</p>
+        <a href="KMS.html">Home Dashboard</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="common-issues.html">Common Issues</a>
+        <a href="feature-overview.html">Features & Benefits</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Outbound Project</p>
+        <a href="outbound-call-script.html">Activation Call Script</a>
+        <a href="outbound-call-scenarios.html">Call Scenarios & Tags</a>
+        <a href="activation-email-template.html">Activation Email Template</a>
+        <a href="privacy-pdpa.html">Privacy / PDPA</a>
+        <a href="campaigns-promotions.html">Campaigns & Promotions</a>
+      </div>
+
+      <div class="side-nav-section">
+        <p class="side-nav-label">Product Support</p>
+        <a href="perwira-app.html">PERWIRA App Login & Profile</a>
+        <a href="wallet-perwira.html">PERWIRA Wallet & Payments</a>
+        <a href="pernama-store.html">PERNAMA Store</a>
+        <a href="qarqal-assist.html">QarQal Assist</a>
+        <a href="perwira-berita.html">Berita / CMS</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <article class="kb-article" data-article-id="outbound-call-script" data-category="Outbound Project" data-version="1.1" data-last-updated="7 May 2026">
+      <p class="kb-breadcrumb"><a href="KMS.html#outbound">Outbound Activation</a> / Call Script</p>
+      <h1 class="kb-title">PERWIRA Outbound Activation Call Script</h1>
+      <div class="kb-meta"><span>Audience: Outbound Agents & Supervisors</span><span>Category: Outbound Project</span></div>
+
+      <div class="article-governance" aria-label="Article governance metadata">        <span><strong>Version:</strong> 1.1</span>
+        <span><strong>Last updated:</strong> 7 May 2026</span>
+      </div>
+
+
+      <section class="kb-section quick-answer">
+        <h2>Quick answer</h2>
+        <ul>
+          <li>This is a non-sales activation support call.</li>
+          <li>Call may be recorded for quality assurance and training.</li>
+          <li>Do not ask the user to read out OTP, password, MyKad, or other sensitive credentials.</li>
+          <li>For existing DeCart / pre-registered users, guide login with Military ID and temporary password.</li>
+          <li>For new / non-DeCart users, guide registration using the applicable Military ID or MyKad ID and let them create their own password.</li>
+        </ul>
+      </section>
+
+      <section class="kb-section">
+        <h2>1. Opening script</h2>
+        <div class="reply-box"><strong>Agent script:</strong><br><br>
+          Good day. May I speak with [User’s Name], please?<br><br>
+          My name is [Agent Name] from the PERWIRA Support Team. Please be informed that this call may be recorded for quality assurance and training purposes.
+        </div>
+      </section>
+
+      <section class="kb-section">
+        <h2>2. Purpose of call</h2>
+        <div class="reply-box"><strong>Agent script:</strong><br><br>
+          I am calling to assist you in activating and using the PERWIRA Super App. As a DeCart user, you are eligible to activate PERWIRA and enjoy its features.
+        </div>
+      </section>
+
+      <section class="kb-section">
+        <h2>3. Verification and notes</h2>
+        <ul>
+          <li>Confirm you are speaking to the intended user.</li>
+          <li>For operational tracking, ask which camp, base, city, or state they are currently based at.</li>
+          <li>Record the location in the lead tracking sheet.</li>
+          <li>Do not request OTP, password, or sensitive numbers verbally.</li>
+        </ul>
+      </section>
+
+      <section class="kb-section">
+        <h2>4. Download guidance</h2>
+        <h3>Option A — Website recommended</h3>
+        <ol>
+          <li>Ask user to open Safari / Chrome.</li>
+          <li>Go to <strong>www.perwira.com.my</strong>.</li>
+          <li>Tap <strong>Free Download</strong>.</li>
+          <li>Select iOS, Android, or Huawei based on their device.</li>
+          <li>Follow the instructions to install.</li>
+        </ol>
+        <h3>Option B — App stores</h3>
+        <ul>
+          <li>Apple App Store: search <strong>PERWIRA Super App</strong>, tap Get, then Open.</li>
+          <li>Google Play Store: search <strong>PERWIRA Super App</strong>, tap Install, then Open.</li>
+          <li>Huawei AppGallery: search <strong>PERWIRA Super App</strong>, tap Install, then Open.</li>
+        </ul>
+      </section>
+
+      <section class="kb-section">
+        <h2>5. Device handling logic</h2>
+        <div class="flow-grid">
+          <div class="flow-card"><strong>Same phone</strong><p>Ask user to put the call on speaker mode so they can follow the steps.</p></div>
+          <div class="flow-card"><strong>Second device available</strong><p>Continue call on primary phone and guide app download/login on the second device.</p></div>
+          <div class="flow-card"><strong>No second device / no time</strong><p>Offer email guide and schedule callback if needed.</p></div>
+        </div>
+      </section>
+
+      <section class="kb-section">
+        <h2>6. Login and activation</h2>
+        <h3>Existing DeCart / pre-registered users</h3>
+        <div class="reply-box"><strong>Agent script:</strong><br><br>
+          Since you are an existing DeCart/pre-registered user, please log in using your Military ID number as the username. Your temporary password is your MyKad number. Please key it in yourself — I do not need you to read it out to me. After logging in, you will be prompted to update your password. Once updated, your account will be activated immediately.
+        </div>
+        <h3>New / non-DeCart users</h3>
+        <div class="reply-box"><strong>Agent script:</strong><br><br>
+          If you were not previously registered under DeCart, please select Register or Sign Up in the app. You will need to enter the required details using your applicable Military ID or MyKad ID, then create your own password during registration. Please do not share your password or OTP with anyone.
+        </div>
+      </section>
+
+      <section class="kb-section">
+        <h2>7. Feature walkthrough</h2>
+        <ul>
+          <li><strong>Kedai PERNAMA Online Shop:</strong> shopping access for defence personnel and veterans.</li>
+          <li><strong>Berita:</strong> official announcements and community updates.</li>
+          <li><strong>Welfare services:</strong> selected offers and services for the defence community.</li>
+          <li><strong>Upcoming digital enhancements:</strong> new features will be introduced progressively.</li>
+        </ul>
+      </section>
+
+      <section class="kb-section">
+        <h2>8. Lucky draw mention</h2>
+        <div class="reply-box"><strong>Agent script:</strong><br><br>
+          Users who activate and start using the PERWIRA Super App are eligible to participate in the Lucky Draw scheduled for September 2026. Further details will be available inside the application.
+        </div>
+      </section>
+
+      <section class="kb-section kb-policy">
+        <h2>Agent reminders</h2>
+        <ul>
+          <li>Keep the call assistance-focused, not sales-focused.</li>
+          <li>Never ask for OTP or password.</li>
+          <li>Log outcome, tag, and next action after every call.</li>
+          <li>If user prefers email, use the activation email template.</li>
+        </ul>
+      </section>
+      <p style="margin-top: 1.5rem; font-size: 0.9rem;">← <a href="KMS.html">Back to KMS Home</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© PERWIRA SuperApp – Internal Call Center Knowledge Base</p>
+    </div>
+  </footer>
+  <script src="articles-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERWIRA Admin CMS</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('perwiraKmsAdminTheme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body admin-v2">
+  <main class="admin-auth-screen" id="adminLoginScreen">
+    <section class="admin-login-card">
+      <img src="perwira-logo.png" alt="PERWIRA Logo" class="admin-login-logo" />
+      <p class="admin-kicker">Content Management System</p>
+      <h1>Admin Access</h1>
+      <p class="admin-login-copy">Sign in with the correct role to access KMS Admin CMS, PERNAMA Store Personnel Learning, or PERNAMA Store Learning Admin.</p>
+      <form id="adminLoginForm" class="admin-login-form">
+        <div class="admin-field">
+          <label for="adminUsername">Username</label>
+          <div class="admin-input-wrap">
+            <input type="text" id="adminUsername" autocomplete="username" placeholder="Enter username" />
+            <span class="input-focus-ring" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="adminPassword">Password</label>
+          <div class="admin-input-wrap password-wrap">
+            <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Enter password" />
+            <button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5c5.2 0 8.5 4.2 9.6 6.2.3.5.3 1.1 0 1.6C20.5 14.8 17.2 19 12 19s-8.5-4.2-9.6-6.2a1.6 1.6 0 0 1 0-1.6C3.5 9.2 6.8 5 12 5Zm0 2C7.9 7 5.2 10.2 4.3 12c.9 1.8 3.6 5 7.7 5s6.8-3.2 7.7-5C18.8 10.2 16.1 7 12 7Zm0 2.1A2.9 2.9 0 1 1 12 15a2.9 2.9 0 0 1 0-5.9Zm0 2A.9.9 0 1 0 12 13a.9.9 0 0 0 0-1.9Z"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.3 2 22 20.7 20.7 22l-3.1-3.1A11 11 0 0 1 12 20c-5.2 0-8.5-4.2-9.6-6.2a1.6 1.6 0 0 1 0-1.6A14.5 14.5 0 0 1 6 7.5L2 3.3 3.3 2Zm4.1 6.9A12.2 12.2 0 0 0 4.3 13c.9 1.8 3.6 5 7.7 5 1.5 0 2.8-.4 3.9-1l-2-2A2.9 2.9 0 0 1 9 10.1l-1.6-1.2ZM12 6c5.2 0 8.5 4.2 9.6 6.2.3.5.3 1.1 0 1.6-.4.8-1.3 1.9-2.4 3l-1.4-1.4c.8-.8 1.5-1.7 1.9-2.4-.9-1.8-3.6-5-7.7-5-.9 0-1.8.2-2.6.5L7.8 6.9C9 6.3 10.4 6 12 6Z"/>
+              </svg>
+            </button>
+            <span class="input-focus-ring" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="admin-primary-btn">Login</button>
+        <p class="admin-login-error" id="adminLoginError" role="alert"></p>
+      </form>
+
+      <p class="admin-prototype-note">Prototype credentials: <strong>admin</strong> / <strong>password</strong> for KMS Admin CMS · <strong>store</strong> / <strong>password</strong> for Store Personnel Learning · <strong>storeadmin</strong> / <strong>password</strong> for PERNAMA Store Learning Admin · <strong>agent</strong> / <strong>password</strong> for Call Center Agent KMS access. New users can be managed from User Management.</p>
+    </section>
+  </main>
+
+
+  <div class="admin-modal-overlay" id="firstLoginPasswordModal" hidden>
+    <div class="admin-modal-card password-update-card" role="dialog" aria-modal="true" aria-labelledby="firstLoginTitle">
+      <p class="admin-kicker">First Login Security</p>
+      <h2 id="firstLoginTitle">Update Your Password</h2>
+      <p class="admin-muted-text">This account is using a default generated password. Please create a new password before continuing.</p>
+      <form id="firstLoginPasswordForm" class="admin-login-form">
+        <div class="admin-field">
+          <label for="firstLoginNewPassword">New Password</label>
+          <div class="admin-input-wrap password-wrap">
+            <input type="password" id="firstLoginNewPassword" autocomplete="new-password" placeholder="Enter new password" />
+            <button class="password-toggle inline-password-toggle" type="button" data-toggle-password="firstLoginNewPassword" aria-label="Show password" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.5 4.2 9.6 6.2.3.5.3 1.1 0 1.6C20.5 14.8 17.2 19 12 19s-8.5-4.2-9.6-6.2a1.6 1.6 0 0 1 0-1.6C3.5 9.2 6.8 5 12 5Zm0 2C7.9 7 5.2 10.2 4.3 12c.9 1.8 3.6 5 7.7 5s6.8-3.2 7.7-5C18.8 10.2 16.1 7 12 7Zm0 2.1A2.9 2.9 0 1 1 12 15a2.9 2.9 0 0 1 0-5.9Zm0 2A.9.9 0 1 0 12 13a.9.9 0 0 0 0-1.9Z"/></svg>
+            </button>
+            <span class="input-focus-ring" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="admin-field">
+          <label for="firstLoginConfirmPassword">Confirm Password</label>
+          <div class="admin-input-wrap password-wrap">
+            <input type="password" id="firstLoginConfirmPassword" autocomplete="new-password" placeholder="Confirm new password" />
+            <button class="password-toggle inline-password-toggle" type="button" data-toggle-password="firstLoginConfirmPassword" aria-label="Show password" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.5 4.2 9.6 6.2.3.5.3 1.1 0 1.6C20.5 14.8 17.2 19 12 19s-8.5-4.2-9.6-6.2a1.6 1.6 0 0 1 0-1.6C3.5 9.2 6.8 5 12 5Zm0 2C7.9 7 5.2 10.2 4.3 12c.9 1.8 3.6 5 7.7 5s6.8-3.2 7.7-5C18.8 10.2 16.1 7 12 7Zm0 2.1A2.9 2.9 0 1 1 12 15a2.9 2.9 0 0 1 0-5.9Zm0 2A.9.9 0 1 0 12 13a.9.9 0 0 0 0-1.9Z"/></svg>
+            </button>
+            <span class="input-focus-ring" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="admin-login-error" id="firstLoginPasswordError" role="alert"></p>
+        <button type="submit" class="admin-primary-btn">Update Password & Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-app admin-shell" id="adminApp" hidden>
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <img src="perwira-logo.png" alt="PERWIRA Logo" class="admin-brand-logo" />
+        <div>
+          <p class="admin-kicker">PERWIRA</p>
+          <strong>Admin CMS</strong>
+        </div>
+      </div>
+
+      <button class="admin-sidebar-toggle" id="adminSidebarToggle" type="button" aria-label="Collapse admin sidebar" aria-expanded="true">
+        <span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6Zm0 5h10v2H4v-2Zm0 5h16v2H4v-2Z"/></svg></span>
+        <span class="admin-nav-label">Collapse menu</span>
+      </button>
+
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <button class="admin-nav-btn is-active" type="button" data-admin-tab="dashboard" title="Dashboard"><span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13h7V4H4v9Zm0 7h7v-5H4v5Zm9 0h7v-9h-7v9Zm0-16v5h7V4h-7Z"/></svg></span><span class="admin-nav-label">Dashboard</span></button>
+        <button class="admin-nav-btn" type="button" data-admin-tab="articles" title="Articles"><span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.8V8h4.2L14 3.8ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Zm0-8h4v2H8V8Z"/></svg></span><span class="admin-nav-label">Articles</span></button>
+        <button class="admin-nav-btn" type="button" data-admin-tab="taxonomy" title="Categories & Tags"><span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10.5 13.5 4H5v8.5l6.5 6.5a2 2 0 0 0 2.8 0l5.7-5.7a2 2 0 0 0 0-2.8ZM8 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm-1 6 6 6 1.5-1.5-6-6H7V15Z"/></svg></span><span class="admin-nav-label">Categories & Tags</span></button>
+        <button class="admin-nav-btn" type="button" data-admin-tab="scenarios" title="Scenario Builder"><span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4l-3 3v-3H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-2 13h9v2H5v-2Zm11-1h3v2h-3v-2Zm-9-9v2h10V7H7Z"/></svg></span><span class="admin-nav-label">Scenario Builder</span></button>
+        <button class="admin-nav-btn" type="button" data-admin-tab="analytics" title="Analytics & Feedback"><span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16v2H4v-2Zm2-2h3V9H6v8Zm5 0h3V4h-3v13Zm5 0h3v-6h-3v6Z"/></svg></span><span class="admin-nav-label">Analytics & Feedback</span></button>
+        <button class="admin-nav-btn" type="button" data-admin-tab="users" title="User Management"><span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Zm7.5-4.5V7h-2V5h-2v2h-2v2h2v2h2V9h2Z"/></svg></span><span class="admin-nav-label">User Management</span></button>
+        <button class="admin-nav-btn" type="button" data-admin-tab="backup" title="Backup / Import"><span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 7 8h3v6h4V8h3l-5-5ZM5 18h14v2H5v-2Zm0-3h4v2H5v-2Zm10 0h4v2h-4v-2Z"/></svg></span><span class="admin-nav-label">Backup / Import</span></button>
+      </nav>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-topbar admin-topbar-v2">
+        <div>
+          <p class="admin-kicker">Static Prototype CMS</p>
+          <h1 id="adminPageTitle">Dashboard</h1>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <a href="KMS.html" class="admin-link-btn">View KMS</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <span class="theme-toggle-track"><span class="theme-toggle-thumb">☀</span></span>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+          <button type="button" class="admin-logout-btn" id="adminLogoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <section class="admin-tab-panel is-active" data-admin-panel="dashboard">
+        <div class="admin-hero-panel admin-hero-panel-v2">
+          <div>
+            <p class="admin-kicker">Local-first content control</p>
+            <h2>Manage articles, tags, scenarios and insights before the real database is introduced.</h2>
+            <p>Edits are saved locally in this browser only. Use Export to back up or share with the development team.</p>
+          </div>
+          <div class="admin-status-card"><span>Storage</span><strong>Browser localStorage</strong></div>
+        </div>
+
+        <div class="admin-stat-grid" id="cmsDashboardStats"></div>
+        <div class="admin-dashboard-grid">
+          <section class="admin-panel"><div class="admin-panel-header"><h2>Popular Articles</h2><p>Based on local browser views.</p></div><div id="cmsPopularArticles" class="cms-mini-list"></div></section>
+          <section class="admin-panel"><div class="admin-panel-header"><h2>Recent Activity</h2><p>Drafts, published changes and scenario updates.</p></div><div id="cmsRecentActivity" class="cms-mini-list"></div></section>
+        </div>
+      </section>
+
+      <section class="admin-tab-panel" data-admin-panel="articles">
+        <section class="admin-workspace admin-workspace-v2">
+          <aside class="admin-panel admin-article-list-panel" id="adminArticleListPanel">
+            <div class="admin-panel-header admin-panel-header-with-action">
+              <div><h2>Articles</h2><p>Select an article to edit.</p></div>
+              <div class="article-panel-actions">
+                <button class="cms-secondary-btn new-article-btn" id="cmsNewArticleBtn" type="button">+ New Article</button>
+                <button class="panel-collapse-btn article-panel-toggle" id="articleListCollapseBtn" type="button" aria-label="Collapse article list" aria-expanded="true" title="Collapse article list">
+                <span class="panel-collapse-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7-1.7 1.7L5.1 12l8.7-8.7L15.5 5Z"/></svg></span>
+                <span class="panel-collapse-text">Hide list</span>
+                </button>
+              </div>
+            </div>
+            <input type="search" id="cmsArticleFilter" class="cms-input" placeholder="Filter articles..." />
+            <div class="cms-filter-grid">
+              <select id="cmsStatusFilter" class="cms-input"><option value="all">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
+              <select id="cmsCategoryFilter" class="cms-input"><option value="all">All categories</option></select>
+              <select id="cmsTagFilter" class="cms-input"><option value="all">All tags</option></select>
+              <select id="cmsSortFilter" class="cms-input"><option value="title">Sort by title</option><option value="category">Sort by category</option><option value="updated">Sort by last edited</option><option value="status">Sort by status</option></select>
+            </div>
+            <div class="cms-article-list" id="cmsArticleList"></div>
+          </aside>
+
+          <section class="admin-panel admin-editor-panel">
+            <div class="admin-panel-header"><h2>Article Editor</h2><p id="cmsEditorStatus">Choose an article from the left panel.</p></div>
+
+            <form id="cmsEditorForm" class="cms-editor-form">
+              <input type="hidden" id="cmsArticleId" />
+              <input type="hidden" id="cmsArticleUrl" />
+
+              <div class="admin-field-grid admin-field-grid-v2">
+                <div><label for="cmsTitle">Article title</label><input type="text" id="cmsTitle" class="cms-input" placeholder="Article title" /></div>
+                <div><label for="cmsCategory">Category</label><select id="cmsCategory" class="cms-input"></select></div>
+                <div><label for="cmsStatus">Status</label><select id="cmsStatus" class="cms-input"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
+                <div><label for="cmsVersion">Version</label><input type="text" id="cmsVersion" class="cms-input" placeholder="e.g. 1.2" /></div>
+              </div>
+
+              <label for="cmsDescription">Search result description</label>
+              <input type="text" id="cmsDescription" class="cms-input" placeholder="Short article summary for search results" />
+
+              <label for="cmsTags">Tags & search keywords</label>
+              <input type="text" id="cmsTags" class="cms-input" placeholder="Comma-separated tags, e.g. login, OTP, DeCart" />
+
+              <div class="cms-editor-split">
+                <div>
+                  <div class="rich-editor-shell">
+                    <div class="rich-toolbar" aria-label="Rich text toolbar">
+                      <button type="button" data-command="bold" title="Bold"><strong>B</strong></button>
+                      <button type="button" data-command="italic" title="Italic"><em>I</em></button>
+                      <button type="button" data-command="underline" title="Underline"><u>U</u></button>
+                      <button type="button" data-command="removeFormat" title="Clear formatting">Clear</button>
+                      <button type="button" data-command="insertUnorderedList">• List</button>
+                      <button type="button" data-command="insertOrderedList">1. List</button>
+                      <button type="button" data-block="h2">H2</button>
+                      <button type="button" data-block="h3">H3</button>
+                      <button type="button" data-special="link">Link</button>
+                      <button type="button" data-insert="quick-answer">Quick Answer Box</button>
+                      <button type="button" data-insert="reply-box">Reply Box</button>
+                      <button type="button" data-insert="escalation-box">Escalation Box</button>
+                      <button type="button" data-insert="policy-box">Policy Note</button>
+                      <button type="button" data-insert="checklist">Checklist</button>
+                      <button type="button" data-insert="table">Table</button>
+                      <button type="button" data-insert="divider">Divider</button>
+                    </div>
+                    <div id="cmsRichEditor" class="cms-rich-editor" contenteditable="true" spellcheck="true"></div>
+                  </div>
+
+                  <details class="cms-html-details">
+                    <summary>Advanced: edit raw HTML</summary>
+                    <textarea id="cmsHtml" class="cms-textarea" spellcheck="false"></textarea>
+                    <button type="button" class="cms-secondary-btn" id="cmsSyncHtmlBtn">Apply Raw HTML to Editor</button>
+                  </details>
+                </div>
+
+                <aside class="admin-panel cms-live-preview-panel">
+                  <div class="admin-panel-header"><h2>Live Preview</h2><p>Preview updates as you edit.</p></div>
+                  <div id="cmsLivePreview" class="cms-live-preview"></div>
+                </aside>
+              </div>
+
+              <div class="cms-actions">
+                <button type="button" class="admin-primary-btn" id="cmsSaveDraftBtn">Save Draft</button>
+                <button type="button" class="admin-primary-btn" id="cmsPublishBtn">Publish Locally</button>
+                <button type="button" class="cms-danger-btn" id="cmsArchiveBtn">Archive Article</button>
+                <button type="button" class="cms-secondary-btn" id="cmsPreviewBtn">Preview</button>
+                <button type="button" class="cms-secondary-btn" id="cmsDuplicateBtn">Duplicate Draft</button>
+                <button type="button" class="cms-danger-btn" id="cmsResetBtn">Reset Draft</button>
+              </div>
+            </form>
+
+            <div class="admin-panel nested-panel"><div class="admin-panel-header"><h2>Version History</h2><p>Local history for this article.</p></div><div id="cmsVersionHistory" class="cms-version-list"></div></div>
+          </section>
+        </section>
+      </section>
+
+      <section class="admin-tab-panel" data-admin-panel="taxonomy">
+        <div class="admin-dashboard-grid">
+          <section class="admin-panel"><div class="admin-panel-header"><h2>Category Management</h2><p>Add, rename or archive local categories.</p></div><form id="cmsCategoryForm" class="cms-inline-form"><input id="cmsCategoryName" class="cms-input" placeholder="New category name" /><button class="admin-primary-btn" type="submit">Add Category</button></form><div id="cmsCategoryList" class="cms-mini-list"></div></section>
+          <section class="admin-panel"><div class="admin-panel-header"><h2>Tag Management</h2><p>Manage suggested keyword tags for search.</p></div><form id="cmsTagForm" class="cms-inline-form"><input id="cmsTagName" class="cms-input" placeholder="New tag keyword" /><button class="admin-primary-btn" type="submit">Add Tag</button></form><div id="cmsTagList" class="cms-tag-cloud"></div></section>
+        </div>
+      </section>
+
+      <section class="admin-tab-panel" data-admin-panel="scenarios">
+        <section class="admin-workspace admin-workspace-v2 scenario-builder-layout">
+          <aside class="admin-panel"><div class="admin-panel-header"><h2>Scenarios</h2><p>Create scenario-based support entries.</p></div><div id="cmsScenarioList" class="cms-article-list"></div></aside>
+          <section class="admin-panel"><div class="admin-panel-header"><h2>Scenario Builder</h2><p>Build agent-ready responses and escalation paths.</p></div>
+            <form id="cmsScenarioForm" class="cms-editor-form">
+              <input type="hidden" id="scenarioId" />
+              <label for="scenarioTitle">Scenario / User Issue</label><input id="scenarioTitle" class="cms-input" placeholder="e.g. User thinks the call is a scam" />
+              <label for="scenarioCategory">Category</label><input id="scenarioCategory" class="cms-input" placeholder="e.g. Outbound Project" />
+              <label for="scenarioReply">Recommended Reply</label><textarea id="scenarioReply" class="cms-textarea small-textarea" placeholder="Agent response..."></textarea>
+              <label for="scenarioEscalation">Escalation / Next Action</label><textarea id="scenarioEscalation" class="cms-textarea small-textarea" placeholder="Escalation path or next action..."></textarea>
+              <label for="scenarioTags">Tags</label><input id="scenarioTags" class="cms-input" placeholder="Comma-separated tags" />
+              <div class="cms-actions"><button class="admin-primary-btn" type="submit">Save Scenario</button><button class="cms-secondary-btn" id="newScenarioBtn" type="button">New Scenario</button><button class="cms-danger-btn" id="deleteScenarioBtn" type="button">Delete Scenario</button></div>
+            </form>
+          </section>
+        </section>
+      </section>
+
+      <section class="admin-tab-panel" data-admin-panel="analytics">
+        <div class="admin-dashboard-grid">
+          <section class="admin-panel"><div class="admin-panel-header"><h2>Search Analytics</h2><p>Local search terms and zero-result searches.</p></div><div id="cmsSearchAnalytics" class="cms-mini-list"></div></section>
+          <section class="admin-panel"><div class="admin-panel-header"><h2>Article Feedback</h2><p>Local helpful/outdated feedback from agents.</p></div><div id="cmsFeedbackAnalytics" class="cms-mini-list"></div></section>
+        </div>
+      </section>
+
+      <section class="admin-tab-panel" data-admin-panel="users">
+        <section class="admin-workspace admin-workspace-v2 user-management-layout">
+          <aside class="admin-panel user-list-panel">
+            <div class="admin-panel-header">
+              <h2>User Management</h2>
+              <p>Create local prototype users and assign access levels.</p>
+            </div>
+            <div id="cmsUserStats" class="user-stats-grid" aria-label="User status overview"></div>
+            <input type="search" id="cmsUserFilter" class="cms-input" placeholder="Search users, role or status..." />
+            <div id="cmsUserList" class="cms-article-list user-list modern-user-list"></div>
+          </aside>
+
+          <section class="admin-panel user-editor-panel">
+            <div class="admin-panel-header">
+              <h2>User Editor</h2>
+              <p>Users created here are saved locally for UI/UX testing before database integration.</p>
+            </div>
+            <form id="cmsUserForm" class="cms-editor-form">
+              <input type="hidden" id="cmsUserId" />
+              <div class="cms-form-grid">
+                <div><label for="cmsFullName">Full Name</label><input id="cmsFullName" class="cms-input" placeholder="e.g. Call Center Agent 01" /></div>
+                <div><label for="cmsLoginUsername">Username</label><input id="cmsLoginUsername" class="cms-input" placeholder="e.g. agent01" autocomplete="off" /></div>
+                <div><label for="cmsUserRole">Access Level</label><select id="cmsUserRole" class="cms-input"><option value="agent">Call Center Agent</option><option value="store">Store Personnel</option><option value="pernama-admin">PERNAMA Store Admin</option><option value="admin">KMS Admin</option><option value="superadmin">Super Admin (future)</option></select></div>
+                <div><label for="cmsUserStatus">Status</label><select id="cmsUserStatus" class="cms-input"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+              </div>
+              <label for="cmsTempPassword">Default / Temporary Password</label>
+              <div class="password-generator-row">
+                <input id="cmsTempPassword" class="cms-input" placeholder="Generate or enter default password" autocomplete="new-password" />
+                <button type="button" class="cms-secondary-btn" id="cmsGeneratePasswordBtn">Generate Password</button>
+              </div>
+              <label class="cms-checkbox-row"><input type="checkbox" id="cmsForcePasswordChange" checked /> Force password update on next login</label>
+              <label for="cmsUserNotes">Notes</label>
+              <textarea id="cmsUserNotes" class="cms-textarea small-textarea" placeholder="Optional internal notes"></textarea>
+              <div class="cms-actions">
+                <button class="admin-primary-btn" type="submit">Save User</button>
+                <button class="cms-secondary-btn" id="cmsNewUserBtn" type="button">New User</button>
+                <button class="cms-danger-btn" id="cmsDeactivateUserBtn" type="button">Deactivate User</button>
+              </div>
+            </form>
+            <div class="admin-panel nested-panel">
+              <div class="admin-panel-header"><h2>Access Routing</h2><p>Based on login credentials, users are routed automatically.</p></div>
+              <div class="table-wrap"><table class="kms-table"><thead><tr><th>Access Level</th><th>Route</th></tr></thead><tbody><tr><td>KMS Admin</td><td>Admin CMS</td></tr><tr><td>PERNAMA Store Admin</td><td>PERNAMA Store Learning Admin CMS</td></tr><tr><td>Store Personnel</td><td>PERNAMA Store Learning Page</td></tr><tr><td>Call Center Agent</td><td>KMS Landing Page</td></tr><tr><td>Super Admin</td><td>Future full access role</td></tr></tbody></table></div>
+            </div>
+            <div class="admin-panel nested-panel user-activity-panel">
+              <div class="admin-panel-header"><h2>Login Activity</h2><p>Tracks local prototype login and logout events by user, role, date and time.</p></div>
+              <div id="cmsUserActivityLog" class="user-activity-log"></div>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="admin-tab-panel" data-admin-panel="backup">
+        <section class="admin-panel admin-tools-panel document-draft-panel">
+          <div class="admin-panel-header">
+            <h2>Document to Article Draft</h2>
+            <p>Upload FAQ, T&C, SOP or notes. The CMS will extract the text and create a draft article for admin review before publishing.</p>
+          </div>
+
+          <div class="document-draft-grid">
+            <div>
+              <label for="docArticleFile">Source document</label>
+              <input type="file" id="docArticleFile" class="cms-file-input" accept=".txt,.md,.html,.docx,.pdf,.csv,.xlsx,.xls,text/plain,text/markdown,text/html,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden />
+              <label for="docArticleFile" class="cms-file-upload-card" id="docDropZone">
+                <span class="cms-file-upload-text">
+                  <strong>Choose or drop source document</strong>
+                  <small>TXT, MD, HTML, CSV, DOCX, PDF or Excel</small>
+                  <em>Drag a file here, or click to browse</em>
+                </span>
+                <span class="cms-file-upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 2.7L17.3 8H14V4.7ZM12 18a1 1 0 0 1-1-1v-4.6l-1.3 1.3-1.4-1.4L12 7.6l3.7 3.7-1.4 1.4-1.3-1.3V17a1 1 0 0 1-1 1Z"/></svg>
+                </span>
+              </label>
+              <p class="cms-selected-file" id="docArticleFileName">No file selected</p>
+              <p class="cms-help-text">Best support: TXT, MD, HTML and CSV. DOCX/PDF/Excel extraction uses browser libraries when available.</p>
+            </div>
+            <div>
+              <label for="docArticleType">Article type</label>
+              <select id="docArticleType" class="cms-input">
+                <option value="faq">FAQ Article</option>
+                <option value="spreadsheet">Spreadsheet Table Draft</option>
+                <option value="tnc">T&amp;C / Policy Summary</option>
+                <option value="agent-guide">Agent Guide</option>
+                <option value="scenario">Scenario Guide</option>
+              </select>
+            </div>
+            <div>
+              <label for="docArticleCategory">Category</label>
+              <input id="docArticleCategory" class="cms-input" placeholder="e.g. Wallet, QarQal Assist, PERNAMA Store" />
+            </div>
+            <div>
+              <label for="docArticleTitle">Draft article title</label>
+              <input id="docArticleTitle" class="cms-input" placeholder="Auto-generated from filename if blank" />
+            </div>
+          </div>
+
+          <div class="cms-actions">
+            <button type="button" class="admin-primary-btn" id="docGenerateDraftBtn">Generate Draft Article</button>
+            <button type="button" class="cms-secondary-btn" id="docClearUploadBtn">Clear Upload</button>
+          </div>
+          <div class="doc-draft-status" id="docDraftStatus">No document uploaded yet.</div>
+        </section>
+
+        <section class="admin-panel admin-tools-panel">
+          <div class="admin-panel-header"><h2>Backup & Import</h2><p>Export, import or clear local CMS data.</p></div>
+          <div class="cms-actions">
+            <button type="button" class="cms-secondary-btn" id="cmsExportBtn">Export CMS Data</button>
+            <label class="cms-secondary-btn cms-file-btn" for="cmsImportInput">Import CMS Data</label>
+            <input type="file" id="cmsImportInput" accept="application/json" hidden />
+            <button type="button" class="cms-danger-btn" id="cmsClearAllBtn">Clear Local CMS Data</button>
+          </div>
+          <pre class="cms-output" id="cmsOutput">No action yet.</pre>
+        </section>
+      </section>
+    </section>
+  </div>
+
+  <div class="cms-confirm-overlay" id="cmsConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="cmsConfirmTitle">
+    <div class="cms-confirm-card">
+      <h2 id="cmsConfirmTitle">Confirm action</h2>
+      <p id="cmsConfirmMessage">Are you sure?</p>
+      <div class="cms-confirm-actions">
+        <button type="button" class="cms-secondary-btn" id="cmsConfirmCancel">Cancel</button>
+        <button type="button" class="cms-danger-btn" id="cmsConfirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="articles-data.js"></script>
+  <script src="article-content.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+  <script src="cms-admin.js"></script>
+</body>
+</html>
